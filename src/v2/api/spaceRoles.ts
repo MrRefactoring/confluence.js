@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { AvailableSpaceRolesSchema, type AvailableSpaceRoles } from '../models/availableSpaceRoles';
 import { SpaceRoleSchema, type SpaceRole } from '../models/spaceRole';
 import { UpdateSpaceRoleResponseSchema, type UpdateSpaceRoleResponse } from '../models/updateSpaceRoleResponse';
@@ -23,27 +24,36 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site; if
  * requesting a certain space's roles, permission to view the space.
  */
-export async function getAvailableSpaceRoles(
+export function getAvailableSpaceRoles(
   client: Client,
   parameters?: GetAvailableSpaceRoles,
   options?: RequestOptions,
-): Promise<AvailableSpaceRoles> {
-  const config: SendRequestOptions<AvailableSpaceRoles> = {
-    url: '/wiki/api/v2/space-roles',
-    method: 'GET',
-    searchParams: {
-      'space-id': parameters?.spaceId,
-      'role-type': parameters?.roleType,
-      'principal-id': parameters?.principalId,
-      'principal-type': parameters?.principalType,
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: AvailableSpaceRolesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<AvailableSpaceRoles> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetAvailableSpaceRoles;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<AvailableSpaceRoles> = {
+        url: '/wiki/api/v2/space-roles',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'space-id': parameters.spaceId,
+          'role-type': parameters.roleType,
+          'principal-id': parameters.principalId,
+          'principal-type': parameters.principalType,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: AvailableSpaceRolesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -53,7 +63,7 @@ export async function getAvailableSpaceRoles(
  * Control](https://support.atlassian.com/confluence-cloud/docs/manage-user-roles/).
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: User must be an organization or site admin.
- * Connect and Forge app users are not authorized to access this resource.
+ * Service accounts, Connect app users, and Forge app users are not authorized to access this resource.
  */
 export async function createSpaceRole(
   client: Client,
@@ -105,7 +115,7 @@ export async function getSpaceRolesById(
  * Control](https://support.atlassian.com/confluence-cloud/docs/manage-user-roles/).
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: User must be an organization or site admin.
- * Connect and Forge app users are not authorized to access this resource.
+ * Service accounts, Connect app users, and Forge app users are not authorized to access this resource.
  */
 export async function updateSpaceRole(
   client: Client,
@@ -136,7 +146,7 @@ export async function updateSpaceRole(
  * Control](https://support.atlassian.com/confluence-cloud/docs/manage-user-roles/).
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: User must be an organization or site admin.
- * Connect and Forge app users are not authorized to access this resource.
+ * Service accounts, Connect app users, and Forge app users are not authorized to access this resource.
  */
 export async function deleteSpaceRole(
   client: Client,
@@ -181,27 +191,36 @@ export async function getSpaceRoleMode(client: Client, options?: RequestOptions)
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space.
  */
-export async function getSpaceRoleAssignments(
+export function getSpaceRoleAssignments(
   client: Client,
   parameters: GetSpaceRoleAssignments,
   options?: RequestOptions,
-): Promise<SpaceRoleAssignmentsGet> {
-  const config: SendRequestOptions<SpaceRoleAssignmentsGet> = {
-    url: `/wiki/api/v2/spaces/${parameters.id}/role-assignments`,
-    method: 'GET',
-    searchParams: {
-      'role-id': parameters.roleId,
-      'role-type': parameters.roleType,
-      'principal-id': parameters.principalId,
-      'principal-type': parameters.principalType,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: SpaceRoleAssignmentsGetSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SpaceRoleAssignmentsGet> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetSpaceRoleAssignments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SpaceRoleAssignmentsGet> = {
+        url: `/wiki/api/v2/spaces/${parameters.id}/role-assignments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'role-id': parameters.roleId,
+          'role-type': parameters.roleType,
+          'principal-id': parameters.principalId,
+          'principal-type': parameters.principalType,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: SpaceRoleAssignmentsGetSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { SpaceSortOrderSchema } from '../models';
 
+/** @experimental */
 export const GetDataPolicySpacesSchema = z.object({
   /** Filter the results to spaces based on their IDs. Multiple IDs can be specified as a comma-separated list. */
-  ids: z.array(z.number()).optional(),
+  ids: z.union([z.array(z.number()).optional(), z.string(), z.array(z.string())]).optional(),
   /** Filter the results to spaces based on their keys. Multiple keys can be specified as a comma-separated list. */
-  keys: z.array(z.string()).optional(),
+  keys: z.union([z.array(z.string()).optional(), z.string()]).optional(),
   /** Used to sort the result by a particular field. */
   sort: SpaceSortOrderSchema.optional(),
   /**
@@ -20,4 +21,5 @@ export const GetDataPolicySpacesSchema = z.object({
   limit: z.number().optional(),
 });
 
+/** @experimental */
 export type GetDataPolicySpaces = z.input<typeof GetDataPolicySpacesSchema>;

@@ -1,3 +1,5 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
+import { stringify } from '#/cql';
 import {
   SearchPageResponseSearchResultSchema,
   type SearchPageResponseSearchResult,
@@ -54,34 +56,42 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the entities. Note, only
  * entities that the user has permission to view will be returned.
  */
-export async function searchByCQL(
+export function searchByCQL(
   client: Client,
   parameters: SearchByCQL,
   options?: RequestOptions,
-): Promise<SearchPageResponseSearchResult> {
-  const config: SendRequestOptions<SearchPageResponseSearchResult> = {
-    url: '/wiki/rest/api/search',
-    method: 'GET',
-    searchParams: {
-      cql: parameters.cql,
-      cqlcontext: parameters.cqlcontext,
-      cursor: parameters.cursor,
-      next: parameters.next,
-      prev: parameters.prev,
-      limit: parameters.limit,
-      start: parameters.start,
-      includeArchivedSpaces: parameters.includeArchivedSpaces,
-      excludeCurrentSpaces: parameters.excludeCurrentSpaces,
-      excerpt: parameters.excerpt,
-      sitePermissionTypeFilter: parameters.sitePermissionTypeFilter,
-      _: parameters._,
-      expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
-    },
-    schema: SearchPageResponseSearchResultSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SearchPageResponseSearchResult> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as SearchByCQL;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SearchPageResponseSearchResult> = {
+        url: '/wiki/rest/api/search',
+        method: 'GET',
+        searchParams: {
+          cql: stringify(parameters.cql),
+          cqlcontext: parameters.cqlcontext,
+          cursor: parameters.cursor,
+          next: parameters.next,
+          prev: parameters.prev,
+          limit: parameters.limit,
+          start: parameters.start,
+          includeArchivedSpaces: parameters.includeArchivedSpaces,
+          excludeCurrentSpaces: parameters.excludeCurrentSpaces,
+          excerpt: parameters.excerpt,
+          sitePermissionTypeFilter: parameters.sitePermissionTypeFilter,
+          _: parameters._,
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+        },
+        schema: SearchPageResponseSearchResultSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -94,24 +104,32 @@ export async function searchByCQL(
  * Note that some user fields may be set to null depending on the user's privacy settings. These are: email,
  * profilePicture, displayName, and timeZone.
  */
-export async function searchUser(
+export function searchUser(
   client: Client,
   parameters: SearchUser,
   options?: RequestOptions,
-): Promise<SearchPageResponseSearchResult> {
-  const config: SendRequestOptions<SearchPageResponseSearchResult> = {
-    url: '/wiki/rest/api/search/user',
-    method: 'GET',
-    searchParams: {
-      cql: parameters.cql,
-      start: parameters.start,
-      limit: parameters.limit,
-      expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
-      sitePermissionTypeFilter: parameters.sitePermissionTypeFilter,
-    },
-    schema: SearchPageResponseSearchResultSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SearchPageResponseSearchResult> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as SearchUser;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SearchPageResponseSearchResult> = {
+        url: '/wiki/rest/api/search/user',
+        method: 'GET',
+        searchParams: {
+          cql: stringify(parameters.cql),
+          start: parameters.start,
+          limit: parameters.limit,
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+          sitePermissionTypeFilter: parameters.sitePermissionTypeFilter,
+        },
+        schema: SearchPageResponseSearchResultSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

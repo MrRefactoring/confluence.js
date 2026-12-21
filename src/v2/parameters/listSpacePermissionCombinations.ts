@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+/** @experimental */
 export const ListSpacePermissionCombinationsSchema = z.object({
   /** Opaque cursor returned from a previous page in the `cursor` field of the response. Omit for the first page. */
   cursor: z.string().optional(),
@@ -7,4 +8,5 @@ export const ListSpacePermissionCombinationsSchema = z.object({
   limit: z.number().optional(),
 });
 
+/** @experimental */
 export type ListSpacePermissionCombinations = z.input<typeof ListSpacePermissionCombinationsSchema>;

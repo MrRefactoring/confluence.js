@@ -49,6 +49,13 @@ import { createClient } from 'confluence.js/core';
 import { getPages } from 'confluence.js/v2';
 import { searchContentByCQL } from 'confluence.js/v1';
 import assert from 'node:assert';
+import { createServerClient } from 'confluence.js/server';
+import { cql } from 'confluence.js/cql';
+import { paginatedResponse } from 'confluence.js/tests';
+
+assert.equal(cql.field('space').eq('DOC').toString(), 'space = "DOC"');
+assert.deepEqual(await Array.fromAsync(paginatedResponse([{ results: [1, 2] }])), [1, 2]);
+assert.ok(createServerClient(${CONFIG}).space.getSpaces);
 
 for (const [name, value] of Object.entries({ createV1Client, createV2Client, ApiError, createClient, getPages, searchContentByCQL })) {
   assert.ok(value, name + ' is missing from the published package');
@@ -89,7 +96,22 @@ import { createV1Client, createV2Client, ApiError } from 'confluence.js';
 import type { ClientConfig } from 'confluence.js';
 import { createClient } from 'confluence.js/core';
 import { getPages } from 'confluence.js/v2';
-import type { Page } from 'confluence.js/v2';
+import type { Page, PageSummary } from 'confluence.js/v2';
+import { createServerClient } from 'confluence.js/server';
+import { cql } from 'confluence.js/cql';
+import { paginatedResponse } from 'confluence.js/tests';
+
+export async function iterate() {
+  const dc = createServerClient(${CONFIG});
+  const query = cql.where('type', '=', 'page').and('space', '=', 'ENG');
+  for await (const item of dc.contentResource.searchContentByCQL({ cql: query })) console.log(item.title);
+  const pages = paginatedResponse([{ results: [{ id: '1' }] }]);
+  for await (const page of pages) console.log(page.id);
+  for await (const item of createV2Client(${CONFIG}).page.getPages()) {
+    const page: PageSummary = item;
+    console.log(page.title);
+  }
+}
 import { searchContentByCQL } from 'confluence.js/v1';
 
 const config: ClientConfig = ${CONFIG};

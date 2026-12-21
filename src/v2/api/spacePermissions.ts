@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import {
   SpacePermissionsAssignmentsSchema,
   type SpacePermissionsAssignments,
@@ -12,23 +13,32 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the space.
  */
-export async function getSpacePermissionsAssignments(
+export function getSpacePermissionsAssignments(
   client: Client,
   parameters: GetSpacePermissionsAssignments,
   options?: RequestOptions,
-): Promise<SpacePermissionsAssignments> {
-  const config: SendRequestOptions<SpacePermissionsAssignments> = {
-    url: `/wiki/api/v2/spaces/${parameters.id}/permissions`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: SpacePermissionsAssignmentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SpacePermissionsAssignments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetSpacePermissionsAssignments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SpacePermissionsAssignments> = {
+        url: `/wiki/api/v2/spaces/${parameters.id}/permissions`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: SpacePermissionsAssignmentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -39,21 +49,30 @@ export async function getSpacePermissionsAssignments(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site.
  */
-export async function getAvailableSpacePermissions(
+export function getAvailableSpacePermissions(
   client: Client,
   parameters?: GetAvailableSpacePermissions,
   options?: RequestOptions,
-): Promise<AvailableSpacePermissions> {
-  const config: SendRequestOptions<AvailableSpacePermissions> = {
-    url: '/wiki/api/v2/space-permissions',
-    method: 'GET',
-    searchParams: {
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: AvailableSpacePermissionsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<AvailableSpacePermissions> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetAvailableSpacePermissions;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<AvailableSpacePermissions> = {
+        url: '/wiki/api/v2/space-permissions',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: AvailableSpacePermissionsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

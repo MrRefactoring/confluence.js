@@ -14,7 +14,12 @@ export const GetUserSchema = z.object({
    * - `personalSpace` returns the user's personal space, if it exists.
    * - `isExternalCollaborator`(@deprecated) see `isGuest` in response to find out whether the user is a guest.
    */
-  expand: z.array(openEnum(['operations', 'personalSpace', 'isExternalCollaborator'])).optional(),
+  expand: z
+    .union([
+      z.array(openEnum(['operations', 'personalSpace', 'isExternalCollaborator'])).optional(),
+      openEnum(['operations', 'personalSpace', 'isExternalCollaborator']),
+    ])
+    .optional(),
 });
 
 export type GetUser = z.input<typeof GetUserSchema>;

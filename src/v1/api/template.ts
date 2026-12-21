@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { ContentTemplateSchema, type ContentTemplate } from '../models/contentTemplate';
 import { BlueprintTemplateArraySchema, type BlueprintTemplateArray } from '../models/blueprintTemplateArray';
 import { ContentTemplateArraySchema, type ContentTemplateArray } from '../models/contentTemplateArray';
@@ -85,25 +86,33 @@ export async function updateContentTemplate(
  * blueprints for the space and permission to access the Confluence site ('Can use' global permission) to view global
  * blueprints.
  */
-export async function getBlueprintTemplates(
+export function getBlueprintTemplates(
   client: Client,
   parameters?: GetBlueprintTemplates,
   options?: RequestOptions,
-): Promise<BlueprintTemplateArray> {
-  const config: SendRequestOptions<BlueprintTemplateArray> = {
-    url: '/wiki/rest/api/template/blueprint',
-    method: 'GET',
-    searchParams: {
-      spaceKey: parameters?.spaceKey,
-      start: parameters?.start,
-      limit: parameters?.limit,
-      expand: Array.isArray(parameters?.expand) ? parameters.expand.join(',') : parameters?.expand,
-    },
-    schema: BlueprintTemplateArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<BlueprintTemplateArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetBlueprintTemplates;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<BlueprintTemplateArray> = {
+        url: '/wiki/rest/api/template/blueprint',
+        method: 'GET',
+        searchParams: {
+          spaceKey: parameters.spaceKey,
+          start: parameters.start,
+          limit: parameters.limit,
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+        },
+        schema: BlueprintTemplateArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -113,25 +122,33 @@ export async function getBlueprintTemplates(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: 'View' permission for the space to view space
  * templates and permission to access the Confluence site ('Can use' global permission) to view global templates.
  */
-export async function getContentTemplates(
+export function getContentTemplates(
   client: Client,
   parameters?: GetContentTemplates,
   options?: RequestOptions,
-): Promise<ContentTemplateArray> {
-  const config: SendRequestOptions<ContentTemplateArray> = {
-    url: '/wiki/rest/api/template/page',
-    method: 'GET',
-    searchParams: {
-      spaceKey: parameters?.spaceKey,
-      start: parameters?.start,
-      limit: parameters?.limit,
-      expand: Array.isArray(parameters?.expand) ? parameters.expand.join(',') : parameters?.expand,
-    },
-    schema: ContentTemplateArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<ContentTemplateArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetContentTemplates;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<ContentTemplateArray> = {
+        url: '/wiki/rest/api/template/page',
+        method: 'GET',
+        searchParams: {
+          spaceKey: parameters.spaceKey,
+          start: parameters.start,
+          limit: parameters.limit,
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+        },
+        schema: ContentTemplateArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

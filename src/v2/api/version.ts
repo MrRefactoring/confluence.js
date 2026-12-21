@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { AttachmentVersionsSchema, type AttachmentVersions } from '../models/attachmentVersions';
 import { BlogPostVersionsSchema, type BlogPostVersions } from '../models/blogPostVersions';
 import { PageVersionsSchema, type PageVersions } from '../models/pageVersions';
@@ -25,24 +26,33 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment and its
  * corresponding space.
  */
-export async function getAttachmentVersions(
+export function getAttachmentVersions(
   client: Client,
   parameters: GetAttachmentVersions,
   options?: RequestOptions,
-): Promise<AttachmentVersions> {
-  const config: SendRequestOptions<AttachmentVersions> = {
-    url: `/wiki/api/v2/attachments/${parameters.id}/versions`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: AttachmentVersionsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<AttachmentVersions> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetAttachmentVersions;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<AttachmentVersions> = {
+        url: `/wiki/api/v2/attachments/${parameters.id}/versions`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: AttachmentVersionsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -51,25 +61,34 @@ export async function getAttachmentVersions(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post and its
  * corresponding space.
  */
-export async function getBlogPostVersions(
+export function getBlogPostVersions(
   client: Client,
   parameters: GetBlogPostVersions,
   options?: RequestOptions,
-): Promise<BlogPostVersions> {
-  const config: SendRequestOptions<BlogPostVersions> = {
-    url: `/wiki/api/v2/blogposts/${parameters.id}/versions`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: BlogPostVersionsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<BlogPostVersions> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetBlogPostVersions;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<BlogPostVersions> = {
+        url: `/wiki/api/v2/blogposts/${parameters.id}/versions`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: BlogPostVersionsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -78,25 +97,34 @@ export async function getBlogPostVersions(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page and its
  * corresponding space.
  */
-export async function getPageVersions(
+export function getPageVersions(
   client: Client,
   parameters: GetPageVersions,
   options?: RequestOptions,
-): Promise<PageVersions> {
-  const config: SendRequestOptions<PageVersions> = {
-    url: `/wiki/api/v2/pages/${parameters.id}/versions`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: PageVersionsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<PageVersions> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPageVersions;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<PageVersions> = {
+        url: `/wiki/api/v2/pages/${parameters.id}/versions`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: PageVersionsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -105,25 +133,34 @@ export async function getPageVersions(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or
  * blog post and its corresponding space.
  */
-export async function getFooterCommentVersions(
+export function getFooterCommentVersions(
   client: Client,
   parameters: GetFooterCommentVersions,
   options?: RequestOptions,
-): Promise<FooterCommentVersions> {
-  const config: SendRequestOptions<FooterCommentVersions> = {
-    url: `/wiki/api/v2/footer-comments/${parameters.id}/versions`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: FooterCommentVersionsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<FooterCommentVersions> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetFooterCommentVersions;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<FooterCommentVersions> = {
+        url: `/wiki/api/v2/footer-comments/${parameters.id}/versions`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: FooterCommentVersionsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -132,25 +169,34 @@ export async function getFooterCommentVersions(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page or
  * blog post and its corresponding space.
  */
-export async function getInlineCommentVersions(
+export function getInlineCommentVersions(
   client: Client,
   parameters: GetInlineCommentVersions,
   options?: RequestOptions,
-): Promise<InlineCommentVersions> {
-  const config: SendRequestOptions<InlineCommentVersions> = {
-    url: `/wiki/api/v2/inline-comments/${parameters.id}/versions`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: InlineCommentVersionsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<InlineCommentVersions> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetInlineCommentVersions;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<InlineCommentVersions> = {
+        url: `/wiki/api/v2/inline-comments/${parameters.id}/versions`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: InlineCommentVersionsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -219,25 +265,34 @@ export async function getPageVersionDetails(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and its
  * corresponding page and space.
  */
-export async function getCustomContentVersions(
+export function getCustomContentVersions(
   client: Client,
   parameters: GetCustomContentVersions,
   options?: RequestOptions,
-): Promise<CustomContentVersions> {
-  const config: SendRequestOptions<CustomContentVersions> = {
-    url: `/wiki/api/v2/custom-content/${parameters.customContentId}/versions`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: CustomContentVersionsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<CustomContentVersions> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetCustomContentVersions;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<CustomContentVersions> = {
+        url: `/wiki/api/v2/custom-content/${parameters.customContentId}/versions`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: CustomContentVersionsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

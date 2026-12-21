@@ -61,7 +61,7 @@ describe('Confluence Cloud v1 — search.searchByCQL (live)', () => {
   it('finds the fixture page once the search index catches up', async ctx => {
     const hit = await waitFor(
       async () => {
-        const results = await client.search.searchByCQL({ cql: `space="${spaceKey}" and type=page`, limit: 25 });
+        const results = await client.search.searchByCQL({ cql: { space: spaceKey, type: "page" }, limit: 25 });
 
         return results.results.find(result => result.title?.includes(pageTitle.slice(0, 20)));
       },

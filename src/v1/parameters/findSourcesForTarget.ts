@@ -45,7 +45,12 @@ export const FindSourcesForTargetSchema = z.object({
    * - `source` returns the source entity.
    * - `target` returns the target entity.
    */
-  expand: z.array(openEnum(['relationData', 'source', 'target'])).optional(),
+  expand: z
+    .union([
+      z.array(openEnum(['relationData', 'source', 'target'])).optional(),
+      openEnum(['relationData', 'source', 'target']),
+    ])
+    .optional(),
   /** The starting index of the returned relationships. */
   start: z.number().optional(),
   /** The maximum number of relationships to return per page. Note, this may be restricted by fixed system limits. */

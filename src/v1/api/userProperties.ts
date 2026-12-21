@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { UserPropertyKeyArraySchema, type UserPropertyKeyArray } from '../models/userPropertyKeyArray';
 import { UserPropertySchema, type UserProperty } from '../models/userProperty';
 import type { GetUserProperties } from '../parameters/getUserProperties';
@@ -15,23 +16,31 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission).
  */
-export async function getUserProperties(
+export function getUserProperties(
   client: Client,
   parameters: GetUserProperties,
   options?: RequestOptions,
-): Promise<UserPropertyKeyArray> {
-  const config: SendRequestOptions<UserPropertyKeyArray> = {
-    url: `/wiki/rest/api/user/${parameters.userId}/property`,
-    method: 'GET',
-    searchParams: {
-      start: parameters.start,
-      limit: parameters.limit,
-    },
-    schema: UserPropertyKeyArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<UserPropertyKeyArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetUserProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<UserPropertyKeyArray> = {
+        url: `/wiki/rest/api/user/${parameters.userId}/property`,
+        method: 'GET',
+        searchParams: {
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: UserPropertyKeyArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

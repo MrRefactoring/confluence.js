@@ -11,7 +11,7 @@ export const GetContentsWithStateSchema = z.object({
    *
    * Ex: space,version
    */
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
   /** Maximum number of results to return */
   limit: z.number().optional(),
   /** Number of result to start returning. (0 indexed) */

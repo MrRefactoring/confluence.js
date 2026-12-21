@@ -9,7 +9,9 @@ export const GetContentTemplateSchema = z.object({
    *
    * - `body` or `body.storage` returns the content of the template in storage format.
    */
-  expand: z.array(openEnum(['body', 'body.storage'])).optional(),
+  expand: z
+    .union([z.array(openEnum(['body', 'body.storage'])).optional(), openEnum(['body', 'body.storage'])])
+    .optional(),
 });
 
 export type GetContentTemplate = z.input<typeof GetContentTemplateSchema>;

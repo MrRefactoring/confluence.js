@@ -1,3 +1,15 @@
+export * from './addBlogPostPermissions';
+
+export * from './addDatabasePermissions';
+
+export * from './addFolderPermissions';
+
+export * from './addPagePermissions';
+
+export * from './addSlidePermissions';
+
+export * from './addWhiteboardPermissions';
+
 export * from './bulkAssignSpacePermissionRoles';
 
 export * from './bulkRemoveSpacePermissionAccess';
@@ -21,6 +33,8 @@ export * from './createCustomContent';
 export * from './createCustomContentProperty';
 
 export * from './createDatabase';
+
+export * from './createDatabaseEntries';
 
 export * from './createDatabaseProperty';
 
@@ -56,6 +70,8 @@ export * from './deleteAttachmentPropertyById';
 
 export * from './deleteBlogPost';
 
+export * from './deleteBlogPostPermissions';
+
 export * from './deleteBlogpostPropertyById';
 
 export * from './deleteCommentPropertyById';
@@ -66,9 +82,13 @@ export * from './deleteCustomContentPropertyById';
 
 export * from './deleteDatabase';
 
+export * from './deleteDatabasePermissions';
+
 export * from './deleteDatabasePropertyById';
 
 export * from './deleteFolder';
+
+export * from './deleteFolderPermissions';
 
 export * from './deleteFolderPropertyById';
 
@@ -80,7 +100,11 @@ export * from './deleteInlineComment';
 
 export * from './deletePage';
 
+export * from './deletePagePermissions';
+
 export * from './deletePagePropertyById';
+
+export * from './deleteSlidePermissions';
 
 export * from './deleteSmartLink';
 
@@ -93,6 +117,8 @@ export * from './deleteSpacePropertyById';
 export * from './deleteSpaceRole';
 
 export * from './deleteWhiteboard';
+
+export * from './deleteWhiteboardPermissions';
 
 export * from './deleteWhiteboardPropertyById';
 
@@ -137,6 +163,10 @@ export * from './getBlogPostLikeCount';
 export * from './getBlogPostLikeUsers';
 
 export * from './getBlogPostOperations';
+
+export * from './getBlogPostPermissions';
+
+export * from './getBlogPostRestrictionState';
 
 export * from './getBlogPostVersionDetails';
 
@@ -202,7 +232,19 @@ export * from './getDatabaseDescendants';
 
 export * from './getDatabaseDirectChildren';
 
+export * from './getDatabaseEntries';
+
+export * from './getDatabaseEntryById';
+
+export * from './getDatabaseFields';
+
 export * from './getDatabaseOperations';
+
+export * from './getDatabasePermissions';
+
+export * from './getDatabaseRestrictionState';
+
+export * from './getDatabaseViews';
 
 export * from './getFolderAncestors';
 
@@ -217,6 +259,10 @@ export * from './getFolderDescendants';
 export * from './getFolderDirectChildren';
 
 export * from './getFolderOperations';
+
+export * from './getFolderPermissions';
+
+export * from './getFolderRestrictionState';
 
 export * from './getFooterCommentById';
 
@@ -290,6 +336,10 @@ export * from './getPageLikeUsers';
 
 export * from './getPageOperations';
 
+export * from './getPagePermissions';
+
+export * from './getPageRestrictionState';
+
 export * from './getPageVersionDetails';
 
 export * from './getPageVersions';
@@ -297,6 +347,10 @@ export * from './getPageVersions';
 export * from './getPages';
 
 export * from './getPagesInSpace';
+
+export * from './getSlidePermissions';
+
+export * from './getSlideRestrictionState';
 
 export * from './getSmartLinkAncestors';
 
@@ -356,6 +410,10 @@ export * from './getWhiteboardDirectChildren';
 
 export * from './getWhiteboardOperations';
 
+export * from './getWhiteboardPermissions';
+
+export * from './getWhiteboardRestrictionState';
+
 export * from './inviteByEmail';
 
 export * from './listSpacePermissionCombinations';
@@ -384,7 +442,31 @@ export * from './putSpaceDefaultClassificationLevel';
 
 export * from './putWhiteboardClassificationLevel';
 
+export * from './setBlogPostPermissions';
+
+export * from './setBlogPostRestrictionState';
+
+export * from './setDatabasePermissions';
+
+export * from './setDatabaseRestrictionState';
+
+export * from './setFolderPermissions';
+
+export * from './setFolderRestrictionState';
+
+export * from './setPagePermissions';
+
+export * from './setPageRestrictionState';
+
+export * from './setSlidePermissions';
+
+export * from './setSlideRestrictionState';
+
 export * from './setSpaceRoleAssignments';
+
+export * from './setWhiteboardPermissions';
+
+export * from './setWhiteboardRestrictionState';
 
 export * from './updateAttachmentPropertyById';
 
@@ -397,6 +479,8 @@ export * from './updateCommentPropertyById';
 export * from './updateCustomContent';
 
 export * from './updateCustomContentPropertyById';
+
+export * from './updateDatabaseEntries';
 
 export * from './updateDatabasePropertyById';
 

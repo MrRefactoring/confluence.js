@@ -9,6 +9,8 @@ export const ArchivePagesSchema = z.object({
       }),
     )
     .optional(),
+  /** When true, suppresses archive notification emails to page creators. Defaults to false when omitted or null. */
+  suppressNotifications: z.boolean().nullish(),
 });
 
 export type ArchivePages = z.input<typeof ArchivePagesSchema>;

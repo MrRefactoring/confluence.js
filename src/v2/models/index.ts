@@ -60,6 +60,8 @@ export * from './blogPostLikeUsers';
 
 export * from './blogPostNestedBodyWrite';
 
+export * from './blogPostPermissions';
+
 export * from './blogPostSortOrder';
 
 export * from './blogPostSummary';
@@ -140,6 +142,20 @@ export * from './commentVersion';
 
 export * from './contentIdToContentType';
 
+export * from './contentPermissionError';
+
+export * from './contentPermissionErrorResponse';
+
+export * from './contentPermissionOutput';
+
+export * from './contentPermissionPrincipal';
+
+export * from './contentPermissions';
+
+export * from './contentPermissionsRequest';
+
+export * from './contentPrincipalInput';
+
 export * from './contentProperty';
 
 export * from './contentPropertyCreate';
@@ -147,6 +163,8 @@ export * from './contentPropertyCreate';
 export * from './contentPropertySortOrder';
 
 export * from './contentPropertyUpdate';
+
+export * from './contentRestrictionState';
 
 export * from './contentSortOrder';
 
@@ -206,15 +224,175 @@ export * from './dataPolicySpaces';
 
 export * from './database';
 
+export * from './databaseAdfDocument';
+
+export * from './databaseAiSummaryField';
+
+export * from './databaseAiSummaryFieldSettings';
+
+export * from './databaseAiSummaryRunMetadata';
+
+export * from './databaseAiSummaryValue';
+
+export * from './databaseAiSummaryValueMetadata';
+
 export * from './databaseAncestors';
 
+export * from './databaseAttachmentField';
+
+export * from './databaseAttachmentRef';
+
+export * from './databaseAttachmentValue';
+
+export * from './databaseBacklinkField';
+
+export * from './databaseBacklinkFieldSettings';
+
+export * from './databaseCheckboxField';
+
+export * from './databaseCheckboxValue';
+
+export * from './databaseCheckboxWriteValue';
+
 export * from './databaseContentProperties';
+
+export * from './databaseCreateEntries';
+
+export * from './databaseDateField';
+
+export * from './databaseDateFieldSettings';
+
+export * from './databaseDateValue';
+
+export * from './databaseDateWriteValue';
 
 export * from './databaseDescendants';
 
 export * from './databaseDirectChildren';
 
+export * from './databaseEmptyFieldSettings';
+
+export * from './databaseEntry';
+
+export * from './databaseEntryDetailsField';
+
+export * from './databaseEntryDetailsFieldSettings';
+
+export * from './databaseEntryLinkField';
+
+export * from './databaseEntryLinkValue';
+
+export * from './databaseEntryList';
+
+export * from './databaseEntryRef';
+
+export * from './databaseEntrySingle';
+
+export * from './databaseEntryWrite';
+
+export * from './databaseEntryWriteValue';
+
+export * from './databaseEntryWriteValues';
+
+export * from './databaseError';
+
+export * from './databaseErrorResponse';
+
+export * from './databaseField';
+
+export * from './databaseFieldBase';
+
+export * from './databaseFieldList';
+
+export * from './databaseFieldSettings';
+
+export * from './databaseFieldType';
+
+export * from './databaseFieldValue';
+
+export * from './databaseHyperlinkField';
+
+export * from './databaseHyperlinkItem';
+
+export * from './databaseHyperlinkValue';
+
+export * from './databaseJiraIssueDetailsField';
+
+export * from './databaseJiraIssueDetailsFieldSettings';
+
+export * from './databaseJiraIssueField';
+
+export * from './databaseJiraIssueFieldSettings';
+
+export * from './databaseJiraIssueRef';
+
+export * from './databaseJiraIssueValue';
+
 export * from './databaseLinks';
+
+export * from './databaseNullLookupValue';
+
+export * from './databaseNumberField';
+
+export * from './databaseNumberFieldSettings';
+
+export * from './databaseNumberFormat';
+
+export * from './databaseNumberValue';
+
+export * from './databaseNumberWriteValue';
+
+export * from './databasePageDetailsField';
+
+export * from './databasePageDetailsFieldSettings';
+
+export * from './databasePageLabelsField';
+
+export * from './databasePageLinkField';
+
+export * from './databasePageLinkValue';
+
+export * from './databasePageRef';
+
+export * from './databasePageStatusField';
+
+export * from './databasePaginationMeta';
+
+export * from './databasePermissions';
+
+export * from './databaseSelectField';
+
+export * from './databaseSelectFieldSettings';
+
+export * from './databaseSelectOption';
+
+export * from './databaseSelectValue';
+
+export * from './databaseSelectWriteValue';
+
+export * from './databaseSourceFieldSettings';
+
+export * from './databaseTextField';
+
+export * from './databaseTextFieldSettings';
+
+export * from './databaseTextValue';
+
+export * from './databaseTextWriteValue';
+
+export * from './databaseUpdateEntries';
+
+export * from './databaseUserField';
+
+export * from './databaseUserRef';
+
+export * from './databaseUserValue';
+
+export * from './databaseView';
+
+export * from './databaseViewList';
+
+export * from './databasesPublicApiLinks';
 
 export * from './deleteSpaceRoleResponse';
 
@@ -233,6 +411,8 @@ export * from './folderDescendants';
 export * from './folderDirectChildren';
 
 export * from './folderLinks';
+
+export * from './folderPermissions';
 
 export * from './footerComment';
 
@@ -292,6 +472,8 @@ export * from './onlyArchivedAndCurrentContentStatus';
 
 export * from './operation';
 
+export * from './operationPermissionsInput';
+
 export * from './optionalFieldLinks';
 
 export * from './optionalFieldMeta';
@@ -325,6 +507,8 @@ export * from './pageLikeCount';
 export * from './pageLikeUsers';
 
 export * from './pageNestedBodyWrite';
+
+export * from './pagePermissions';
 
 export * from './pageSortOrder';
 
@@ -360,7 +544,11 @@ export * from './redactionResponse';
 
 export * from './redactionSection';
 
+export * from './restrictionState';
+
 export * from './roleType';
+
+export * from './slidePermissions';
 
 export * from './smartLink';
 
@@ -453,3 +641,5 @@ export * from './whiteboardDescendants';
 export * from './whiteboardDirectChildren';
 
 export * from './whiteboardLinks';
+
+export * from './whiteboardPermissions';

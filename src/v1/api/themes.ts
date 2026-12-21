@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { ThemeArraySchema, type ThemeArray } from '../models/themeArray';
 import { ThemeSchema, type Theme } from '../models/theme';
 import type { GetThemes } from '../parameters/getThemes';
@@ -12,19 +13,31 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: None
  */
-export async function getThemes(client: Client, parameters?: GetThemes, options?: RequestOptions): Promise<ThemeArray> {
-  const config: SendRequestOptions<ThemeArray> = {
-    url: '/wiki/rest/api/settings/theme',
-    method: 'GET',
-    searchParams: {
-      start: parameters?.start,
-      limit: parameters?.limit,
-    },
-    schema: ThemeArraySchema,
-    signal: options?.signal,
-  };
+export function getThemes(
+  client: Client,
+  parameters?: GetThemes,
+  options?: RequestOptions,
+): PaginatedResponse<ThemeArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetThemes;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<ThemeArray> = {
+        url: '/wiki/rest/api/settings/theme',
+        method: 'GET',
+        searchParams: {
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: ThemeArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

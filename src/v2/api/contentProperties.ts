@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import {
   WhiteboardContentPropertiesSchema,
   type WhiteboardContentProperties,
@@ -72,25 +73,34 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the whiteboard.
  */
-export async function getWhiteboardContentProperties(
+export function getWhiteboardContentProperties(
   client: Client,
   parameters: GetWhiteboardContentProperties,
   options?: RequestOptions,
-): Promise<WhiteboardContentProperties> {
-  const config: SendRequestOptions<WhiteboardContentProperties> = {
-    url: `/wiki/api/v2/whiteboards/${parameters.id}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: WhiteboardContentPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<WhiteboardContentProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetWhiteboardContentProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<WhiteboardContentProperties> = {
+        url: `/wiki/api/v2/whiteboards/${parameters.id}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: WhiteboardContentPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -122,25 +132,34 @@ export async function createWhiteboardProperty(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the database.
  */
-export async function getDatabaseContentProperties(
+export function getDatabaseContentProperties(
   client: Client,
   parameters: GetDatabaseContentProperties,
   options?: RequestOptions,
-): Promise<DatabaseContentProperties> {
-  const config: SendRequestOptions<DatabaseContentProperties> = {
-    url: `/wiki/api/v2/databases/${parameters.id}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: DatabaseContentPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<DatabaseContentProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetDatabaseContentProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<DatabaseContentProperties> = {
+        url: `/wiki/api/v2/databases/${parameters.id}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: DatabaseContentPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -173,25 +192,34 @@ export async function createDatabaseProperty(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the Smart Link in the
  * content tree.
  */
-export async function getSmartLinkContentProperties(
+export function getSmartLinkContentProperties(
   client: Client,
   parameters: GetSmartLinkContentProperties,
   options?: RequestOptions,
-): Promise<SmartLinkContentProperties> {
-  const config: SendRequestOptions<SmartLinkContentProperties> = {
-    url: `/wiki/api/v2/embeds/${parameters.id}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: SmartLinkContentPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SmartLinkContentProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetSmartLinkContentProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SmartLinkContentProperties> = {
+        url: `/wiki/api/v2/embeds/${parameters.id}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: SmartLinkContentPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -224,25 +252,34 @@ export async function createSmartLinkProperty(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the folder.
  */
-export async function getFolderContentProperties(
+export function getFolderContentProperties(
   client: Client,
   parameters: GetFolderContentProperties,
   options?: RequestOptions,
-): Promise<FolderContentProperties> {
-  const config: SendRequestOptions<FolderContentProperties> = {
-    url: `/wiki/api/v2/folders/${parameters.id}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: FolderContentPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<FolderContentProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetFolderContentProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<FolderContentProperties> = {
+        url: `/wiki/api/v2/folders/${parameters.id}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: FolderContentPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -274,25 +311,34 @@ export async function createFolderProperty(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment.
  */
-export async function getAttachmentContentProperties(
+export function getAttachmentContentProperties(
   client: Client,
   parameters: GetAttachmentContentProperties,
   options?: RequestOptions,
-): Promise<AttachmentContentProperties> {
-  const config: SendRequestOptions<AttachmentContentProperties> = {
-    url: `/wiki/api/v2/attachments/${parameters.attachmentId}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: AttachmentContentPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<AttachmentContentProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetAttachmentContentProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<AttachmentContentProperties> = {
+        url: `/wiki/api/v2/attachments/${parameters.attachmentId}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: AttachmentContentPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -388,25 +434,34 @@ export async function deleteAttachmentPropertyById(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the blog post.
  */
-export async function getBlogpostContentProperties(
+export function getBlogpostContentProperties(
   client: Client,
   parameters: GetBlogpostContentProperties,
   options?: RequestOptions,
-): Promise<BlogpostContentProperties> {
-  const config: SendRequestOptions<BlogpostContentProperties> = {
-    url: `/wiki/api/v2/blogposts/${parameters.blogpostId}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: BlogpostContentPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<BlogpostContentProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetBlogpostContentProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<BlogpostContentProperties> = {
+        url: `/wiki/api/v2/blogposts/${parameters.blogpostId}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: BlogpostContentPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -502,25 +557,34 @@ export async function deleteBlogpostPropertyById(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content.
  */
-export async function getCustomContentContentProperties(
+export function getCustomContentContentProperties(
   client: Client,
   parameters: GetCustomContentContentProperties,
   options?: RequestOptions,
-): Promise<CustomContentContentProperties> {
-  const config: SendRequestOptions<CustomContentContentProperties> = {
-    url: `/wiki/api/v2/custom-content/${parameters.customContentId}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: CustomContentContentPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<CustomContentContentProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetCustomContentContentProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<CustomContentContentProperties> = {
+        url: `/wiki/api/v2/custom-content/${parameters.customContentId}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: CustomContentContentPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -616,25 +680,34 @@ export async function deleteCustomContentPropertyById(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the page.
  */
-export async function getPageContentProperties(
+export function getPageContentProperties(
   client: Client,
   parameters: GetPageContentProperties,
   options?: RequestOptions,
-): Promise<PageContentProperties> {
-  const config: SendRequestOptions<PageContentProperties> = {
-    url: `/wiki/api/v2/pages/${parameters.pageId}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: PageContentPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<PageContentProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPageContentProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<PageContentProperties> = {
+        url: `/wiki/api/v2/pages/${parameters.pageId}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: PageContentPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -989,25 +1062,34 @@ export async function deleteFolderPropertyById(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the comment.
  */
-export async function getCommentContentProperties(
+export function getCommentContentProperties(
   client: Client,
   parameters: GetCommentContentProperties,
   options?: RequestOptions,
-): Promise<CommentContentProperties> {
-  const config: SendRequestOptions<CommentContentProperties> = {
-    url: `/wiki/api/v2/comments/${parameters.commentId}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: CommentContentPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<CommentContentProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetCommentContentProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<CommentContentProperties> = {
+        url: `/wiki/api/v2/comments/${parameters.commentId}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: CommentContentPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

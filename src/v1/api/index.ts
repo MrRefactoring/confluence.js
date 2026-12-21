@@ -2,6 +2,8 @@ export * from './analytics';
 
 export * from './audit';
 
+export * from './connectProperties';
+
 export * from './content';
 
 export * from './contentAttachments';

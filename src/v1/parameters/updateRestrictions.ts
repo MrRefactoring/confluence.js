@@ -8,12 +8,25 @@ export const UpdateRestrictionsSchema = z.object({
   /**
    * A multi-value parameter indicating which properties of the content restrictions (returned in response) to expand.
    *
-   * - `restrictions.user` returns the piece of content that the restrictions are applied to. Expanded by default.
-   * - `restrictions.group` returns the piece of content that the restrictions are applied to. Expanded by default.
+   * - `restrictions.user` returns the users that the restrictions apply to. Expanded by default.
+   * - `restrictions.group` returns the groups that the restrictions apply to. Expanded by default.
    * - `content` returns the piece of content that the restrictions are applied to.
    */
   expand: z
-    .array(
+    .union([
+      z
+        .array(
+          openEnum([
+            'restrictions.user',
+            'read.restrictions.user',
+            'update.restrictions.user',
+            'restrictions.group',
+            'read.restrictions.group',
+            'update.restrictions.group',
+            'content',
+          ]),
+        )
+        .optional(),
       openEnum([
         'restrictions.user',
         'read.restrictions.user',
@@ -23,7 +36,7 @@ export const UpdateRestrictionsSchema = z.object({
         'update.restrictions.group',
         'content',
       ]),
-    )
+    ])
     .optional(),
   body: ContentRestrictionAddOrUpdateArraySchema,
 });

@@ -1,4 +1,18 @@
-# Migrating from 2.x to 3.0
+# Migration guide
+
+## 3.3 to 3.4
+
+Existing `await` calls and string queries work as before. Paginated methods now return a Promise with an async iterator. If a mock implements a typed client, a plain Promise no longer satisfies that signature. Use a synchronous mock function that returns the helper directly.
+
+```ts
+import { paginatedResponse } from 'confluence.js/tests';
+
+const getPages = () => paginatedResponse([{ results: [{ id: '1' }] }]);
+```
+
+An async wrapper removes the iterator. Methods marked `@experimental` can follow upstream changes in minor releases. Existing deprecated Cloud methods remain available.
+
+## Migrating from 2.x to 3.0
 
 3.0 reworks the public surface. This page maps every break to what replaces it.
 

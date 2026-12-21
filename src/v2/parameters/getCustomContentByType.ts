@@ -12,9 +12,9 @@ export const GetCustomContentByTypeSchema = z.object({
    * Filter the results based on custom content ids. Multiple custom content ids can be specified as a comma-separated
    * list.
    */
-  id: z.array(z.number()).optional(),
+  id: z.union([z.array(z.number()).optional(), z.string(), z.array(z.string())]).optional(),
   /** Filter the results based on space ids. Multiple space ids can be specified as a comma-separated list. */
-  spaceId: z.array(z.number()).optional(),
+  spaceId: z.union([z.array(z.number()).optional(), z.string(), z.array(z.string())]).optional(),
   /** Used to sort the result by a particular field. */
   sort: CustomContentSortOrderSchema.optional(),
   /**

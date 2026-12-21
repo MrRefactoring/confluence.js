@@ -54,6 +54,8 @@ export * from './createSpace';
 
 export * from './createUserProperty';
 
+export * from './deleteAppProperty';
+
 export * from './deleteContentVersion';
 
 export * from './deleteLabelFromSpace';
@@ -83,6 +85,10 @@ export * from './getAndAsyncConvertMacroBodyByMacroId';
 export * from './getAndConvertMacroBodyByMacroId';
 
 export * from './getAnonymousUser';
+
+export * from './getAppProperty';
+
+export * from './getAppPropertyKeys';
 
 export * from './getAuditRecords';
 
@@ -223,6 +229,8 @@ export * from './searchContentByCQL';
 export * from './searchGroups';
 
 export * from './searchUser';
+
+export * from './setAppProperty';
 
 export * from './setContentState';
 

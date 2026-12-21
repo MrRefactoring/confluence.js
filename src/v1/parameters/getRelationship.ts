@@ -59,7 +59,12 @@ export const GetRelationshipSchema = z.object({
    * - `source` returns the source entity.
    * - `target` returns the target entity.
    */
-  expand: z.array(openEnum(['relationData', 'source', 'target'])).optional(),
+  expand: z
+    .union([
+      z.array(openEnum(['relationData', 'source', 'target'])).optional(),
+      openEnum(['relationData', 'source', 'target']),
+    ])
+    .optional(),
 });
 
 export type GetRelationship = z.input<typeof GetRelationshipSchema>;

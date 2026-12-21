@@ -73,7 +73,7 @@ export const PublishSharedDraftSchema = z.object({
    * - `extensions.inlineProperties` returns inline comment-specific properties.
    * - `extensions.resolution` returns the resolution status of each comment.
    */
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
   body: ContentBlueprintDraftSchema,
 });
 

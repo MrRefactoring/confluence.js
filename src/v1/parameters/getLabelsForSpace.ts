@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { openEnum } from '#/core';
 
+/** @experimental */
 export const GetLabelsForSpaceSchema = z.object({
   /** The key of the space to get labels for. */
   spaceKey: z.string(),
@@ -19,4 +20,5 @@ export const GetLabelsForSpaceSchema = z.object({
   limit: z.number().optional(),
 });
 
+/** @experimental */
 export type GetLabelsForSpace = z.input<typeof GetLabelsForSpaceSchema>;

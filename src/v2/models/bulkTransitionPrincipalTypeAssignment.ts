@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { apiObject, openEnum } from '#/core';
 
+/** @experimental */
 export const BulkTransitionPrincipalTypeAssignmentSchema = apiObject({
   /** The type of principal. */
   principalType: openEnum([
@@ -18,4 +19,5 @@ export const BulkTransitionPrincipalTypeAssignmentSchema = apiObject({
   roleId: z.string().nullish(),
 });
 
+/** @experimental */
 export type BulkTransitionPrincipalTypeAssignment = z.infer<typeof BulkTransitionPrincipalTypeAssignmentSchema>;

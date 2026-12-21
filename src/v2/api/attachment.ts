@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { AttachmentsSchema, type Attachments } from '../models/attachments';
 import { AttachmentSchema, type Attachment } from '../models/attachment';
 import { BlogpostAttachmentsSchema, type BlogpostAttachments } from '../models/blogpostAttachments';
@@ -21,27 +22,36 @@ import { type Client, type RequestOptions, type SendRequestOptions, BufferSchema
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the container of the
  * attachment.
  */
-export async function getAttachments(
+export function getAttachments(
   client: Client,
   parameters?: GetAttachments,
   options?: RequestOptions,
-): Promise<Attachments> {
-  const config: SendRequestOptions<Attachments> = {
-    url: '/wiki/api/v2/attachments',
-    method: 'GET',
-    searchParams: {
-      sort: parameters?.sort,
-      cursor: parameters?.cursor,
-      status: parameters?.status,
-      mediaType: parameters?.mediaType,
-      filename: parameters?.filename,
-      limit: parameters?.limit,
-    },
-    schema: AttachmentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<Attachments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetAttachments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<Attachments> = {
+        url: '/wiki/api/v2/attachments',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          status: parameters.status,
+          mediaType: parameters.mediaType,
+          filename: parameters.filename,
+          limit: parameters.limit,
+        },
+        schema: AttachmentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -113,27 +123,36 @@ export async function deleteAttachment(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog
  * post and its corresponding space.
  */
-export async function getBlogpostAttachments(
+export function getBlogpostAttachments(
   client: Client,
   parameters: GetBlogpostAttachments,
   options?: RequestOptions,
-): Promise<BlogpostAttachments> {
-  const config: SendRequestOptions<BlogpostAttachments> = {
-    url: `/wiki/api/v2/blogposts/${parameters.id}/attachments`,
-    method: 'GET',
-    searchParams: {
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      status: parameters.status,
-      mediaType: parameters.mediaType,
-      filename: parameters.filename,
-      limit: parameters.limit,
-    },
-    schema: BlogpostAttachmentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<BlogpostAttachments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetBlogpostAttachments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<BlogpostAttachments> = {
+        url: `/wiki/api/v2/blogposts/${parameters.id}/attachments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          status: parameters.status,
+          mediaType: parameters.mediaType,
+          filename: parameters.filename,
+          limit: parameters.limit,
+        },
+        schema: BlogpostAttachmentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -143,27 +162,36 @@ export async function getBlogpostAttachments(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the custom
  * content and its corresponding space.
  */
-export async function getCustomContentAttachments(
+export function getCustomContentAttachments(
   client: Client,
   parameters: GetCustomContentAttachments,
   options?: RequestOptions,
-): Promise<CustomContentAttachments> {
-  const config: SendRequestOptions<CustomContentAttachments> = {
-    url: `/wiki/api/v2/custom-content/${parameters.id}/attachments`,
-    method: 'GET',
-    searchParams: {
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      status: parameters.status,
-      mediaType: parameters.mediaType,
-      filename: parameters.filename,
-      limit: parameters.limit,
-    },
-    schema: CustomContentAttachmentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<CustomContentAttachments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetCustomContentAttachments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<CustomContentAttachments> = {
+        url: `/wiki/api/v2/custom-content/${parameters.id}/attachments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          status: parameters.status,
+          mediaType: parameters.mediaType,
+          filename: parameters.filename,
+          limit: parameters.limit,
+        },
+        schema: CustomContentAttachmentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -173,24 +201,33 @@ export async function getCustomContentAttachments(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment and its
  * corresponding space.
  */
-export async function getLabelAttachments(
+export function getLabelAttachments(
   client: Client,
   parameters: GetLabelAttachments,
   options?: RequestOptions,
-): Promise<LabelAttachments> {
-  const config: SendRequestOptions<LabelAttachments> = {
-    url: `/wiki/api/v2/labels/${parameters.id}/attachments`,
-    method: 'GET',
-    searchParams: {
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: LabelAttachmentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<LabelAttachments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetLabelAttachments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<LabelAttachments> = {
+        url: `/wiki/api/v2/labels/${parameters.id}/attachments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: LabelAttachmentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -200,27 +237,36 @@ export async function getLabelAttachments(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and
  * its corresponding space.
  */
-export async function getPageAttachments(
+export function getPageAttachments(
   client: Client,
   parameters: GetPageAttachments,
   options?: RequestOptions,
-): Promise<PageAttachments> {
-  const config: SendRequestOptions<PageAttachments> = {
-    url: `/wiki/api/v2/pages/${parameters.id}/attachments`,
-    method: 'GET',
-    searchParams: {
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      status: parameters.status,
-      mediaType: parameters.mediaType,
-      filename: parameters.filename,
-      limit: parameters.limit,
-    },
-    schema: PageAttachmentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<PageAttachments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPageAttachments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<PageAttachments> = {
+        url: `/wiki/api/v2/pages/${parameters.id}/attachments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          status: parameters.status,
+          mediaType: parameters.mediaType,
+          filename: parameters.filename,
+          limit: parameters.limit,
+        },
+        schema: PageAttachmentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

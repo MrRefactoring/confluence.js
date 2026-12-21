@@ -97,7 +97,11 @@ export type {
 
 export { BlobSchema, BufferSchema, createMultipartRequestBody, toFormDataFile, mimeTypeFor } from './formData/index.js';
 
+export { parseAvatarUploadResponse } from './avatarUploadResponse.js';
+
 export type { AttachmentContent, AttachmentInput, Buffer, MultipartRequestBody } from './formData/index.js';
+
+export { paginate, type PaginationOptions } from './paginate.js';
 
 export { withRetry } from './withRetry.js';
 

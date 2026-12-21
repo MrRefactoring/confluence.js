@@ -1,14 +1,15 @@
 import { defineConfig } from 'vitepress';
 import typedocSidebar from '../api/typedoc-sidebar.json' with { type: 'json' };
-import typedocSidebarRu from '../api/typedoc-sidebar.ru.json' with { type: 'json' };
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 
 const SITE_URL = 'https://mrrefactoring.github.io/confluence.js';
 const SITE_TITLE = 'confluence.js';
-const SITE_TAGLINE = 'Type-safe Confluence Cloud REST API client';
+const SITE_TAGLINE = 'Type-safe Confluence Cloud and Data Center REST API client';
 const SITE_DESCRIPTION_EN =
-  'Type-safe Confluence Cloud REST API client for TypeScript and JavaScript. Both API versions — v1 and v2 — from one package. ESM-only, tree-shakable, validated by Zod 4.';
+  'Type-safe Confluence Cloud and Data Center REST API client for TypeScript and JavaScript. Both API versions — v1 and v2 — from one package. ESM-only, tree-shakable, validated by Zod 4.';
 const SITE_DESCRIPTION_RU =
-  'Типобезопасный клиент Confluence Cloud REST API для TypeScript и JavaScript. Обе версии API — v1 и v2 — в одном пакете. Только ESM, tree-shaking, валидация через Zod 4.';
+  'Типобезопасный клиент Confluence Cloud и Data Center REST API для TypeScript и JavaScript. Обе версии API — v1 и v2 — в одном пакете. Только ESM, tree-shaking, валидация через Zod 4.';
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 const guideSidebar = (ru = false) => {
@@ -27,6 +28,14 @@ const guideSidebar = (ru = false) => {
         { text: ru ? 'Повторы запросов' : 'Retries', link: `${p}/guide/retries` },
         { text: ru ? 'Браузеры' : 'Browsers', link: `${p}/guide/browser` },
         { text: 'Tree-Shaking', link: `${p}/guide/tree-shaking` },
+        { text: ru ? 'Поиск по CQL' : 'Search with CQL', link: `${p}/guide/cql` },
+        { text: ru ? 'Справочник CQL' : 'CQL reference', link: `${p}/guide/cql-reference` },
+        { text: ru ? 'Пагинация' : 'Pagination', link: `${p}/guide/pagination` },
+        { text: ru ? 'Data Center' : 'Data Center', link: `${p}/guide/data-center` },
+        { text: ru ? 'Покрытие DC' : 'DC coverage', link: `${p}/guide/dc-coverage` },
+        { text: ru ? 'Тестирование' : 'Testing', link: `${p}/guide/testing` },
+        { text: ru ? 'Экспериментальные API' : 'Experimental APIs', link: `${p}/guide/experimental` },
+        { text: ru ? 'Валидация ответов' : 'Response validation', link: `${p}/guide/response-validation` },
         { text: 'TypeScript', link: `${p}/guide/typescript` },
       ],
     },
@@ -50,13 +59,24 @@ const guideSidebar = (ru = false) => {
 };
 
 const apiSidebar = [{ text: 'API Reference', items: typedocSidebar }];
-const apiSidebarRu = [{ text: 'API Reference', items: typedocSidebarRu }];
 
 export default defineConfig({
   title: SITE_TITLE,
   description: SITE_DESCRIPTION_EN,
   base: '/confluence.js/',
   cleanUrls: true,
+  metaChunk: true,
+  buildConcurrency: 8,
+  async buildEnd({ outDir, pages }) {
+    const redirect =
+      '<!doctype html><meta charset="utf-8"><script>location.replace(location.pathname.replace("/ru/api/","/api/")+location.search+location.hash)</script>';
+    for (const page of pages) {
+      if (!page.startsWith('api/')) continue;
+      const file = join(outDir, 'ru', page.replace(/\.md$/, '.html'));
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, redirect);
+    }
+  },
   lastUpdated: false,
 
   // Deliberately not ignoring anything under /api/: `docs:build` always rebuilds
@@ -76,7 +96,7 @@ export default defineConfig({
     [
       'script',
       {},
-      `(function(){try{var K='confluence.js:locale',B='/confluence.js/',p=location.pathname,isRu=p.indexOf(B+'ru/')===0||p===B+'ru'||p===B+'ru/';var s=localStorage.getItem(K);if(s)return;if(isRu){localStorage.setItem(K,'ru');return;}var L=(navigator.language||'').toLowerCase();if(L.indexOf('ru')===0&&p.indexOf(B)===0){localStorage.setItem(K,'ru');location.replace(p.replace(B,B+'ru/')+location.search+location.hash);}else{localStorage.setItem(K,'en');}}catch(e){}})();`,
+      `(function(){try{var K='confluence.js:locale',B='/confluence.js/',p=location.pathname,isRu=p.indexOf(B+'ru/')===0||p===B+'ru'||p===B+'ru/';var s=localStorage.getItem(K);if(s||p.indexOf(B+'api/')===0)return;if(isRu){localStorage.setItem(K,'ru');return;}var L=(navigator.language||'').toLowerCase();if(L.indexOf('ru')===0&&p.indexOf(B)===0){localStorage.setItem(K,'ru');location.replace(p.replace(B,B+'ru/')+location.search+location.hash);}else{localStorage.setItem(K,'en');}}catch(e){}})();`,
     ],
 
     ['link', { rel: 'icon', href: '/confluence.js/favicon.svg', type: 'image/svg+xml' }],
@@ -184,14 +204,13 @@ export default defineConfig({
         nav: [
           { text: 'Руководство', link: '/ru/guide/getting-started' },
           { text: 'Рецепты', link: '/ru/recipes/pages' },
-          { text: 'API', link: '/ru/api/' },
+          { text: 'API', link: '/api/' },
           { text: 'Миграция', link: '/ru/migration/v2-to-v3' },
         ],
         sidebar: {
           '/ru/guide/': guideSidebar(true),
           '/ru/recipes/': guideSidebar(true),
           '/ru/migration/': guideSidebar(true),
-          '/ru/api/': apiSidebarRu,
         },
         editLink: {
           pattern: 'https://github.com/MrRefactoring/confluence.js/edit/master/docs/:path',

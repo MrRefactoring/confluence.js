@@ -32,6 +32,8 @@ export async function createBulkUserLookup(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission).
+ *
+ * @experimental
  */
 export async function checkAccessByEmail(
   client: Client,
@@ -58,6 +60,8 @@ export async function checkAccessByEmail(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission).
+ *
+ * @experimental
  */
 export async function inviteByEmail(
   client: Client,

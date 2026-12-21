@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { apiObject, openEnum } from '#/core';
 
+/** @experimental */
 export const BulkTransitionTaskSchema = apiObject({
   /** The ID of the async task. */
   taskId: z.string(),
@@ -10,4 +11,5 @@ export const BulkTransitionTaskSchema = apiObject({
   statusUrl: z.string(),
 });
 
+/** @experimental */
 export type BulkTransitionTask = z.infer<typeof BulkTransitionTaskSchema>;

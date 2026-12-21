@@ -73,3 +73,11 @@ export type {
 export { createMultipartRequestBody, toFormDataFile } from './core/index.js';
 
 export type { AttachmentContent, AttachmentInput, MultipartRequestBody } from './core/index.js';
+
+export { createServerClient, type ServerClient } from './server/createServerClient.js';
+
+export { paginate, type PaginationOptions } from './core/paginate.js';
+
+export type { PaginatedResponse } from './core/paginatedResponse.js';
+
+export { cql, type CqlQuery } from './cql/index.js';

@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { ContentStateResponseSchema, type ContentStateResponse } from '../models/contentStateResponse';
 import { AvailableContentStatesSchema, type AvailableContentStates } from '../models/availableContentStates';
 import { ContentStateSchema, type ContentState } from '../models/contentState';
@@ -186,23 +187,31 @@ export async function getContentStateSettings(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: 'View' permission for the space.
  */
-export async function getContentsWithState(
+export function getContentsWithState(
   client: Client,
   parameters: GetContentsWithState,
   options?: RequestOptions,
-): Promise<ContentArray> {
-  const config: SendRequestOptions<ContentArray> = {
-    url: `/wiki/rest/api/space/${parameters.spaceKey}/state/content`,
-    method: 'GET',
-    searchParams: {
-      'state-id': parameters['state-id'],
-      expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
-      limit: parameters.limit,
-      start: parameters.start,
-    },
-    schema: ContentArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<ContentArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetContentsWithState;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<ContentArray> = {
+        url: `/wiki/rest/api/space/${parameters.spaceKey}/state/content`,
+        method: 'GET',
+        searchParams: {
+          'state-id': parameters['state-id'],
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+          limit: parameters.limit,
+          start: parameters.start,
+        },
+        schema: ContentArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

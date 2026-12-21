@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { TasksSchema, type Tasks } from '../models/tasks';
 import { TaskSchema, type Task } from '../models/task';
 import type { GetTasks } from '../parameters/getTasks';
@@ -12,35 +13,44 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only tasks that the user has permission to view will be returned.
  */
-export async function getTasks(client: Client, parameters?: GetTasks, options?: RequestOptions): Promise<Tasks> {
-  const config: SendRequestOptions<Tasks> = {
-    url: '/wiki/api/v2/tasks',
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters?.bodyFormat,
-      'include-blank-tasks': parameters?.includeBlankTasks,
-      status: parameters?.status,
-      'task-id': parameters?.taskId,
-      'space-id': parameters?.spaceId,
-      'page-id': parameters?.pageId,
-      'blogpost-id': parameters?.blogpostId,
-      'created-by': parameters?.createdBy,
-      'assigned-to': parameters?.assignedTo,
-      'completed-by': parameters?.completedBy,
-      'created-at-from': parameters?.createdAtFrom,
-      'created-at-to': parameters?.createdAtTo,
-      'due-at-from': parameters?.dueAtFrom,
-      'due-at-to': parameters?.dueAtTo,
-      'completed-at-from': parameters?.completedAtFrom,
-      'completed-at-to': parameters?.completedAtTo,
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: TasksSchema,
-    signal: options?.signal,
-  };
+export function getTasks(client: Client, parameters?: GetTasks, options?: RequestOptions): PaginatedResponse<Tasks> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetTasks;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<Tasks> = {
+        url: '/wiki/api/v2/tasks',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          'include-blank-tasks': parameters.includeBlankTasks,
+          status: parameters.status,
+          'task-id': parameters.taskId,
+          'space-id': parameters.spaceId,
+          'page-id': parameters.pageId,
+          'blogpost-id': parameters.blogpostId,
+          'created-by': parameters.createdBy,
+          'assigned-to': parameters.assignedTo,
+          'completed-by': parameters.completedBy,
+          'created-at-from': parameters.createdAtFrom,
+          'created-at-to': parameters.createdAtTo,
+          'due-at-from': parameters.dueAtFrom,
+          'due-at-to': parameters.dueAtTo,
+          'completed-at-from': parameters.completedAtFrom,
+          'completed-at-to': parameters.completedAtTo,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: TasksSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

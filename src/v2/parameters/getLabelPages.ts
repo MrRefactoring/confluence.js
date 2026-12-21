@@ -6,7 +6,7 @@ export const GetLabelPagesSchema = z.object({
   /** The ID of the label for which pages should be returned. */
   id: z.number(),
   /** Filter the results based on space ids. Multiple space ids can be specified as a comma-separated list. */
-  spaceId: z.array(z.number()).optional(),
+  spaceId: z.union([z.array(z.number()).optional(), z.string(), z.array(z.string())]).optional(),
   /**
    * The content format types to be returned in the `body` field of the response. If available, the representation will
    * be available under a response field of the same name under the `body` field.

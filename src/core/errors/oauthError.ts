@@ -35,8 +35,8 @@ function readErrorFields(body: unknown): { error?: string; errorDescription?: st
 /**
  * An OAuth 2.0 failure: the token endpoint rejected the request, or the client cannot proceed with what it was given.
  *
- * Deliberately not an `ApiError`: it does not come from the product API, and a caller retrying product calls should not
- * treat "your refresh token is dead" as the same class of problem as "that page is missing".
+ * Deliberately not an `ApiError`: it does not come from the product API, and a caller retrying product calls
+ * should not treat "your refresh token is dead" as the same class of problem as "that page is missing".
  *
  * @public
  */

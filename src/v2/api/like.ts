@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { BlogPostLikeCountSchema, type BlogPostLikeCount } from '../models/blogPostLikeCount';
 import { BlogPostLikeUsersSchema, type BlogPostLikeUsers } from '../models/blogPostLikeUsers';
 import { PageLikeCountSchema, type PageLikeCount } from '../models/pageLikeCount';
@@ -43,23 +44,32 @@ export async function getBlogPostLikeCount(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog
  * post and its corresponding space.
  */
-export async function getBlogPostLikeUsers(
+export function getBlogPostLikeUsers(
   client: Client,
   parameters: GetBlogPostLikeUsers,
   options?: RequestOptions,
-): Promise<BlogPostLikeUsers> {
-  const config: SendRequestOptions<BlogPostLikeUsers> = {
-    url: `/wiki/api/v2/blogposts/${parameters.id}/likes/users`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: BlogPostLikeUsersSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<BlogPostLikeUsers> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetBlogPostLikeUsers;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<BlogPostLikeUsers> = {
+        url: `/wiki/api/v2/blogposts/${parameters.id}/likes/users`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: BlogPostLikeUsersSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -89,23 +99,32 @@ export async function getPageLikeCount(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and
  * its corresponding space.
  */
-export async function getPageLikeUsers(
+export function getPageLikeUsers(
   client: Client,
   parameters: GetPageLikeUsers,
   options?: RequestOptions,
-): Promise<PageLikeUsers> {
-  const config: SendRequestOptions<PageLikeUsers> = {
-    url: `/wiki/api/v2/pages/${parameters.id}/likes/users`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: PageLikeUsersSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<PageLikeUsers> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPageLikeUsers;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<PageLikeUsers> = {
+        url: `/wiki/api/v2/pages/${parameters.id}/likes/users`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: PageLikeUsersSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -135,23 +154,32 @@ export async function getFooterLikeCount(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the
  * page/blogpost and its corresponding space.
  */
-export async function getFooterLikeUsers(
+export function getFooterLikeUsers(
   client: Client,
   parameters: GetFooterLikeUsers,
   options?: RequestOptions,
-): Promise<FooterLikeUsers> {
-  const config: SendRequestOptions<FooterLikeUsers> = {
-    url: `/wiki/api/v2/footer-comments/${parameters.id}/likes/users`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: FooterLikeUsersSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<FooterLikeUsers> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetFooterLikeUsers;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<FooterLikeUsers> = {
+        url: `/wiki/api/v2/footer-comments/${parameters.id}/likes/users`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: FooterLikeUsersSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -181,21 +209,30 @@ export async function getInlineLikeCount(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the
  * page/blogpost and its corresponding space.
  */
-export async function getInlineLikeUsers(
+export function getInlineLikeUsers(
   client: Client,
   parameters: GetInlineLikeUsers,
   options?: RequestOptions,
-): Promise<InlineLikeUsers> {
-  const config: SendRequestOptions<InlineLikeUsers> = {
-    url: `/wiki/api/v2/inline-comments/${parameters.id}/likes/users`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: InlineLikeUsersSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<InlineLikeUsers> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetInlineLikeUsers;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<InlineLikeUsers> = {
+        url: `/wiki/api/v2/inline-comments/${parameters.id}/likes/users`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: InlineLikeUsersSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

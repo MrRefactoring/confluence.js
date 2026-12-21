@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { apiObject } from '#/core';
 import { MultiEntityLinksSchema } from './multiEntityLinks';
 
+/** @experimental */
 export const ForgeAppPropertiesSchema = apiObject({
   results: z
     .array(
@@ -16,4 +17,5 @@ export const ForgeAppPropertiesSchema = apiObject({
   _links: MultiEntityLinksSchema.optional(),
 });
 
+/** @experimental */
 export type ForgeAppProperties = z.infer<typeof ForgeAppPropertiesSchema>;

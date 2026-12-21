@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import {
   ListSpacePermissionCombinationsResponseSchema,
   type ListSpacePermissionCombinationsResponse,
@@ -22,24 +23,35 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * the generate-combinations endpoint to refresh stale data.
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: User must be a Confluence administrator.
+ *
+ * @experimental
  */
-export async function listSpacePermissionCombinations(
+export function listSpacePermissionCombinations(
   client: Client,
   parameters?: ListSpacePermissionCombinations,
   options?: RequestOptions,
-): Promise<ListSpacePermissionCombinationsResponse> {
-  const config: SendRequestOptions<ListSpacePermissionCombinationsResponse> = {
-    url: '/wiki/api/v2/space-permissions/transition/combinations',
-    method: 'GET',
-    searchParams: {
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: ListSpacePermissionCombinationsResponseSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<ListSpacePermissionCombinationsResponse> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as ListSpacePermissionCombinations;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<ListSpacePermissionCombinationsResponse> = {
+        url: '/wiki/api/v2/space-permissions/transition/combinations',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: ListSpacePermissionCombinationsResponseSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -48,6 +60,8 @@ export async function listSpacePermissionCombinations(
  * remove-access endpoints.
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: User must be a Confluence administrator.
+ *
+ * @experimental
  */
 export async function generateSpacePermissionCombinations(
   client: Client,
@@ -68,6 +82,8 @@ export async function generateSpacePermissionCombinations(
  * Supports targeting all spaces, specific spaces, or excluding specific spaces.
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: User must be a Confluence administrator.
+ *
+ * @experimental
  */
 export async function bulkAssignSpacePermissionRoles(
   client: Client,
@@ -93,6 +109,8 @@ export async function bulkAssignSpacePermissionRoles(
  * removes all space permissions for the specified combinations across the targeted spaces.
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: User must be a Confluence administrator.
+ *
+ * @experimental
  */
 export async function bulkRemoveSpacePermissionAccess(
   client: Client,
@@ -118,6 +136,8 @@ export async function bulkRemoveSpacePermissionAccess(
  * generate-combinations, assign-roles, or remove-access endpoints to poll for progress and completion.
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: User must be a Confluence administrator.
+ *
+ * @experimental
  */
 export async function getSpacePermissionTransitionTaskStatus(
   client: Client,

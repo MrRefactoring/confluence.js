@@ -48,7 +48,7 @@ export const GetAndAsyncConvertMacroBodyByMacroIdSchema = z.object({
    * - `webresource.tags.css` returns common CSS dependencies as html `<style>` tags
    * - `webresource.tags.js` returns common dependencies as html `<script>` and `<style>` tags
    */
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
   /**
    * Controls whether conversion results are cached and reused for identical requests.
    *

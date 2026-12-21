@@ -1,3 +1,4 @@
+import { ContentQuerySchema } from '#/cql';
 import { z } from 'zod';
 import { openEnum } from '#/core';
 
@@ -7,7 +8,7 @@ export const SearchByCQLSchema = z.object({
    * CQL](https://developer.atlassian.com/cloud/confluence/advanced-searching-using-cql/) for instructions on how to
    * build a CQL query.
    */
-  cql: z.string(),
+  cql: ContentQuerySchema,
   /**
    * The space, content, and content status to execute the search against.
    *
@@ -38,7 +39,7 @@ export const SearchByCQLSchema = z.object({
    */
   sitePermissionTypeFilter: openEnum(['all', 'externalCollaborator', 'none']).optional(),
   _: z.number().optional(),
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
 });
 
 export type SearchByCQL = z.input<typeof SearchByCQLSchema>;

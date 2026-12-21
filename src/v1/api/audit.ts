@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { AuditRecordArraySchema, type AuditRecordArray } from '../models/auditRecordArray';
 import { AuditRecordSchema, type AuditRecord } from '../models/auditRecord';
 import { RetentionPeriodSchema, type RetentionPeriod } from '../models/retentionPeriod';
@@ -15,26 +16,34 @@ import { type Client, type RequestOptions, type SendRequestOptions, BufferSchema
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: 'Confluence Administrator' global permission.
  */
-export async function getAuditRecords(
+export function getAuditRecords(
   client: Client,
   parameters?: GetAuditRecords,
   options?: RequestOptions,
-): Promise<AuditRecordArray> {
-  const config: SendRequestOptions<AuditRecordArray> = {
-    url: '/wiki/rest/api/audit',
-    method: 'GET',
-    searchParams: {
-      startDate: parameters?.startDate,
-      endDate: parameters?.endDate,
-      searchString: parameters?.searchString,
-      start: parameters?.start,
-      limit: parameters?.limit,
-    },
-    schema: AuditRecordArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<AuditRecordArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetAuditRecords;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<AuditRecordArray> = {
+        url: '/wiki/rest/api/audit',
+        method: 'GET',
+        searchParams: {
+          startDate: parameters.startDate,
+          endDate: parameters.endDate,
+          searchString: parameters.searchString,
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: AuditRecordArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -152,24 +161,32 @@ export async function setRetentionPeriod(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: 'Confluence Administrator' global permission.
  */
-export async function getAuditRecordsForTimePeriod(
+export function getAuditRecordsForTimePeriod(
   client: Client,
   parameters?: GetAuditRecordsForTimePeriod,
   options?: RequestOptions,
-): Promise<AuditRecordArray> {
-  const config: SendRequestOptions<AuditRecordArray> = {
-    url: '/wiki/rest/api/audit/since',
-    method: 'GET',
-    searchParams: {
-      number: parameters?.number,
-      units: parameters?.units,
-      searchString: parameters?.searchString,
-      start: parameters?.start,
-      limit: parameters?.limit,
-    },
-    schema: AuditRecordArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<AuditRecordArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetAuditRecordsForTimePeriod;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<AuditRecordArray> = {
+        url: '/wiki/rest/api/audit/since',
+        method: 'GET',
+        searchParams: {
+          number: parameters.number,
+          units: parameters.units,
+          searchString: parameters.searchString,
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: AuditRecordArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

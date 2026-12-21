@@ -180,7 +180,8 @@ describe('Confluence Cloud v2 — page.getPages (live)', () => {
   });
 
   it('honors `limit` and exposes a pagination cursor when more results exist', async () => {
-    const firstPage = await client.page.getPages({ limit: 1 });
+    const request = client.page.getPages({ limit: 1 });
+    const firstPage = await request;
 
     expect(firstPage.results?.length ?? 0).toBeLessThanOrEqual(1);
 
@@ -191,6 +192,12 @@ describe('Confluence Cloud v2 — page.getPages (live)', () => {
       expect(firstPage.results).toHaveLength(1);
       const secondPage = await client.page.getPages({ limit: 1, cursor });
       expect(secondPage.results?.[0]?.id).not.toBe(firstPage.results?.[0]?.id);
+      const ids = [];
+      for await (const page of request) {
+        ids.push(page.id);
+        if (ids.length === 2) break;
+      }
+      expect(ids).toEqual([firstPage.results?.[0]?.id, secondPage.results?.[0]?.id]);
     }
   });
 
@@ -409,4 +416,12 @@ describe('Confluence Cloud v2 — page.deletePage (live)', () => {
       expect(['trashed', 'deleted']).toContain(after.status); // moved to trash (the common case)
     }
   });
+});
+
+it('reads page permissions and the restriction state on a new page', async () => {
+  const id = Number(primaryPage.id);
+  const permissions = await client.contentPermissions.getPagePermissions({ id });
+  expect(Array.isArray(permissions.results)).toBe(true);
+  const restriction = await client.contentPermissions.getPageRestrictionState({ id });
+  expect(restriction.state).toBe('OPEN');
 });

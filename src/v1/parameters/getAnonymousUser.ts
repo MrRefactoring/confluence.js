@@ -7,7 +7,7 @@ export const GetAnonymousUserSchema = z.object({
    *
    * - `operations` returns the operations that the user is allowed to do.
    */
-  expand: z.array(openEnum(['operations'])).optional(),
+  expand: z.union([z.array(openEnum(['operations'])).optional(), openEnum(['operations'])]).optional(),
 });
 
 export type GetAnonymousUser = z.input<typeof GetAnonymousUserSchema>;

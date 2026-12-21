@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { AttachmentCommentsSchema, type AttachmentComments } from '../models/attachmentComments';
 import { CustomContentCommentsSchema, type CustomContentComments } from '../models/customContentComments';
 import { PageFooterCommentsSchema, type PageFooterComments } from '../models/pageFooterComments';
@@ -37,26 +38,35 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the attachment and its
  * corresponding containers.
  */
-export async function getAttachmentComments(
+export function getAttachmentComments(
   client: Client,
   parameters: GetAttachmentComments,
   options?: RequestOptions,
-): Promise<AttachmentComments> {
-  const config: SendRequestOptions<AttachmentComments> = {
-    url: `/wiki/api/v2/attachments/${parameters.id}/footer-comments`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-      version: parameters.version,
-    },
-    schema: AttachmentCommentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<AttachmentComments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetAttachmentComments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<AttachmentComments> = {
+        url: `/wiki/api/v2/attachments/${parameters.id}/footer-comments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+          version: parameters.version,
+        },
+        schema: AttachmentCommentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -66,25 +76,34 @@ export async function getAttachmentComments(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and its
  * corresponding containers.
  */
-export async function getCustomContentComments(
+export function getCustomContentComments(
   client: Client,
   parameters: GetCustomContentComments,
   options?: RequestOptions,
-): Promise<CustomContentComments> {
-  const config: SendRequestOptions<CustomContentComments> = {
-    url: `/wiki/api/v2/custom-content/${parameters.id}/footer-comments`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: CustomContentCommentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<CustomContentComments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetCustomContentComments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<CustomContentComments> = {
+        url: `/wiki/api/v2/custom-content/${parameters.id}/footer-comments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: CustomContentCommentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -94,26 +113,35 @@ export async function getCustomContentComments(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and
  * its corresponding space.
  */
-export async function getPageFooterComments(
+export function getPageFooterComments(
   client: Client,
   parameters: GetPageFooterComments,
   options?: RequestOptions,
-): Promise<PageFooterComments> {
-  const config: SendRequestOptions<PageFooterComments> = {
-    url: `/wiki/api/v2/pages/${parameters.id}/footer-comments`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      status: parameters.status,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: PageFooterCommentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<PageFooterComments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPageFooterComments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<PageFooterComments> = {
+        url: `/wiki/api/v2/pages/${parameters.id}/footer-comments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          status: parameters.status,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: PageFooterCommentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -123,27 +151,36 @@ export async function getPageFooterComments(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and
  * its corresponding space.
  */
-export async function getPageInlineComments(
+export function getPageInlineComments(
   client: Client,
   parameters: GetPageInlineComments,
   options?: RequestOptions,
-): Promise<PageInlineComments> {
-  const config: SendRequestOptions<PageInlineComments> = {
-    url: `/wiki/api/v2/pages/${parameters.id}/inline-comments`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      status: parameters.status,
-      'resolution-status': parameters.resolutionStatus,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: PageInlineCommentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<PageInlineComments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPageInlineComments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<PageInlineComments> = {
+        url: `/wiki/api/v2/pages/${parameters.id}/inline-comments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          status: parameters.status,
+          'resolution-status': parameters.resolutionStatus,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: PageInlineCommentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -153,26 +190,35 @@ export async function getPageInlineComments(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog
  * post and its corresponding space.
  */
-export async function getBlogPostFooterComments(
+export function getBlogPostFooterComments(
   client: Client,
   parameters: GetBlogPostFooterComments,
   options?: RequestOptions,
-): Promise<BlogPostFooterComments> {
-  const config: SendRequestOptions<BlogPostFooterComments> = {
-    url: `/wiki/api/v2/blogposts/${parameters.id}/footer-comments`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      status: parameters.status,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: BlogPostFooterCommentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<BlogPostFooterComments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetBlogPostFooterComments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<BlogPostFooterComments> = {
+        url: `/wiki/api/v2/blogposts/${parameters.id}/footer-comments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          status: parameters.status,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: BlogPostFooterCommentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -182,27 +228,36 @@ export async function getBlogPostFooterComments(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the blog
  * post and its corresponding space.
  */
-export async function getBlogPostInlineComments(
+export function getBlogPostInlineComments(
   client: Client,
   parameters: GetBlogPostInlineComments,
   options?: RequestOptions,
-): Promise<BlogPostInlineComments> {
-  const config: SendRequestOptions<BlogPostInlineComments> = {
-    url: `/wiki/api/v2/blogposts/${parameters.id}/inline-comments`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      status: parameters.status,
-      'resolution-status': parameters.resolutionStatus,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: BlogPostInlineCommentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<BlogPostInlineComments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetBlogPostInlineComments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<BlogPostInlineComments> = {
+        url: `/wiki/api/v2/blogposts/${parameters.id}/inline-comments`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          status: parameters.status,
+          'resolution-status': parameters.resolutionStatus,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: BlogPostInlineCommentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -212,25 +267,34 @@ export async function getBlogPostInlineComments(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the
  * container and its corresponding space.
  */
-export async function getFooterComments(
+export function getFooterComments(
   client: Client,
   parameters?: GetFooterComments,
   options?: RequestOptions,
-): Promise<FooterComments> {
-  const config: SendRequestOptions<FooterComments> = {
-    url: '/wiki/api/v2/footer-comments',
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters?.bodyFormat,
-      sort: parameters?.sort,
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: FooterCommentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<FooterComments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetFooterComments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<FooterComments> = {
+        url: '/wiki/api/v2/footer-comments',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: FooterCommentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -278,25 +342,34 @@ export async function createFooterComment(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and
  * its corresponding space.
  */
-export async function getFooterCommentChildren(
+export function getFooterCommentChildren(
   client: Client,
   parameters: GetFooterCommentChildren,
   options?: RequestOptions,
-): Promise<FooterCommentChildren> {
-  const config: SendRequestOptions<FooterCommentChildren> = {
-    url: `/wiki/api/v2/footer-comments/${parameters.id}/children`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: FooterCommentChildrenSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<FooterCommentChildren> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetFooterCommentChildren;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<FooterCommentChildren> = {
+        url: `/wiki/api/v2/footer-comments/${parameters.id}/children`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: FooterCommentChildrenSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -306,25 +379,34 @@ export async function getFooterCommentChildren(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and
  * its corresponding space.
  */
-export async function getInlineComments(
+export function getInlineComments(
   client: Client,
   parameters?: GetInlineComments,
   options?: RequestOptions,
-): Promise<InlineComments> {
-  const config: SendRequestOptions<InlineComments> = {
-    url: '/wiki/api/v2/inline-comments',
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters?.bodyFormat,
-      sort: parameters?.sort,
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: InlineCommentsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<InlineComments> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetInlineComments;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<InlineComments> = {
+        url: '/wiki/api/v2/inline-comments',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: InlineCommentsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -366,25 +448,34 @@ export async function createInlineComment(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and
  * its corresponding space.
  */
-export async function getInlineCommentChildren(
+export function getInlineCommentChildren(
   client: Client,
   parameters: GetInlineCommentChildren,
   options?: RequestOptions,
-): Promise<InlineCommentChildrenGet> {
-  const config: SendRequestOptions<InlineCommentChildrenGet> = {
-    url: `/wiki/api/v2/inline-comments/${parameters.id}/children`,
-    method: 'GET',
-    searchParams: {
-      'body-format': parameters.bodyFormat,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: InlineCommentChildrenGetSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<InlineCommentChildrenGet> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetInlineCommentChildren;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<InlineCommentChildrenGet> = {
+        url: `/wiki/api/v2/inline-comments/${parameters.id}/children`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'body-format': parameters.bodyFormat,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: InlineCommentChildrenGetSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

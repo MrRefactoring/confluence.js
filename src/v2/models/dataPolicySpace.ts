@@ -4,6 +4,7 @@ import { SpaceDescriptionSchema } from './spaceDescription';
 import { SpaceIconSchema } from './spaceIcon';
 import { SpaceLinksSchema } from './spaceLinks';
 
+/** @experimental */
 export const DataPolicySpaceSchema = apiObject({
   /** ID of the space. */
   id: z.string().optional(),
@@ -20,4 +21,5 @@ export const DataPolicySpaceSchema = apiObject({
   _links: SpaceLinksSchema.nullish(),
 });
 
+/** @experimental */
 export type DataPolicySpace = z.infer<typeof DataPolicySpaceSchema>;

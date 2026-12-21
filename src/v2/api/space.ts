@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { SpacesSchema, type Spaces } from '../models/spaces';
 import { SpaceSummarySchema, type SpaceSummary } from '../models/spaceSummary';
 import { SpaceSchema, type Space } from '../models/space';
@@ -14,29 +15,38 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only spaces that the user has permission to view will be returned.
  */
-export async function getSpaces(client: Client, parameters?: GetSpaces, options?: RequestOptions): Promise<Spaces> {
-  const config: SendRequestOptions<Spaces> = {
-    url: '/wiki/api/v2/spaces',
-    method: 'GET',
-    searchParams: {
-      ids: parameters?.ids,
-      keys: parameters?.keys,
-      type: parameters?.type,
-      status: parameters?.status,
-      labels: parameters?.labels,
-      'favorited-by': parameters?.favoritedBy,
-      'not-favorited-by': parameters?.notFavoritedBy,
-      sort: parameters?.sort,
-      'description-format': parameters?.descriptionFormat,
-      'include-icon': parameters?.includeIcon,
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: SpacesSchema,
-    signal: options?.signal,
-  };
+export function getSpaces(client: Client, parameters?: GetSpaces, options?: RequestOptions): PaginatedResponse<Spaces> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetSpaces;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<Spaces> = {
+        url: '/wiki/api/v2/spaces',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          ids: parameters.ids,
+          keys: parameters.keys,
+          type: parameters.type,
+          status: parameters.status,
+          labels: parameters.labels,
+          'favorited-by': parameters.favoritedBy,
+          'not-favorited-by': parameters.notFavoritedBy,
+          sort: parameters.sort,
+          'description-format': parameters.descriptionFormat,
+          'include-icon': parameters.includeIcon,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: SpacesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
