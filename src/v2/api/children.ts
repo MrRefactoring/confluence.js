@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { WhiteboardDirectChildrenSchema, type WhiteboardDirectChildren } from '../models/whiteboardDirectChildren';
 import { DatabaseDirectChildrenSchema, type DatabaseDirectChildren } from '../models/databaseDirectChildren';
 import { SmartLinkDirectChildrenSchema, type SmartLinkDirectChildren } from '../models/smartLinkDirectChildren';
@@ -41,24 +42,33 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only content that the user has permission to view will be returned.
  */
-export async function getWhiteboardDirectChildren(
+export function getWhiteboardDirectChildren(
   client: Client,
   parameters: GetWhiteboardDirectChildren,
   options?: RequestOptions,
-): Promise<WhiteboardDirectChildren> {
-  const config: SendRequestOptions<WhiteboardDirectChildren> = {
-    url: `/wiki/api/v2/whiteboards/${parameters.id}/direct-children`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: WhiteboardDirectChildrenSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<WhiteboardDirectChildren> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetWhiteboardDirectChildren;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<WhiteboardDirectChildren> = {
+        url: `/wiki/api/v2/whiteboards/${parameters.id}/direct-children`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: WhiteboardDirectChildrenSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -88,24 +98,33 @@ export async function getWhiteboardDirectChildren(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only content that the user has permission to view will be returned.
  */
-export async function getDatabaseDirectChildren(
+export function getDatabaseDirectChildren(
   client: Client,
   parameters: GetDatabaseDirectChildren,
   options?: RequestOptions,
-): Promise<DatabaseDirectChildren> {
-  const config: SendRequestOptions<DatabaseDirectChildren> = {
-    url: `/wiki/api/v2/databases/${parameters.id}/direct-children`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: DatabaseDirectChildrenSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<DatabaseDirectChildren> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetDatabaseDirectChildren;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<DatabaseDirectChildren> = {
+        url: `/wiki/api/v2/databases/${parameters.id}/direct-children`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: DatabaseDirectChildrenSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -135,24 +154,33 @@ export async function getDatabaseDirectChildren(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only content that the user has permission to view will be returned.
  */
-export async function getSmartLinkDirectChildren(
+export function getSmartLinkDirectChildren(
   client: Client,
   parameters: GetSmartLinkDirectChildren,
   options?: RequestOptions,
-): Promise<SmartLinkDirectChildren> {
-  const config: SendRequestOptions<SmartLinkDirectChildren> = {
-    url: `/wiki/api/v2/embeds/${parameters.id}/direct-children`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: SmartLinkDirectChildrenSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SmartLinkDirectChildren> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetSmartLinkDirectChildren;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SmartLinkDirectChildren> = {
+        url: `/wiki/api/v2/embeds/${parameters.id}/direct-children`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: SmartLinkDirectChildrenSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -182,24 +210,33 @@ export async function getSmartLinkDirectChildren(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only content that the user has permission to view will be returned.
  */
-export async function getFolderDirectChildren(
+export function getFolderDirectChildren(
   client: Client,
   parameters: GetFolderDirectChildren,
   options?: RequestOptions,
-): Promise<FolderDirectChildren> {
-  const config: SendRequestOptions<FolderDirectChildren> = {
-    url: `/wiki/api/v2/folders/${parameters.id}/direct-children`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: FolderDirectChildrenSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<FolderDirectChildren> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetFolderDirectChildren;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<FolderDirectChildren> = {
+        url: `/wiki/api/v2/folders/${parameters.id}/direct-children`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: FolderDirectChildrenSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -208,25 +245,36 @@ export async function getFolderDirectChildren(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only pages that the user has permission to view will be returned.
+ *
+ * @deprecated Deprecated by Atlassian.
  */
-export async function getChildPages(
+export function getChildPages(
   client: Client,
   parameters: GetChildPages,
   options?: RequestOptions,
-): Promise<ChildPages> {
-  const config: SendRequestOptions<ChildPages> = {
-    url: `/wiki/api/v2/pages/${parameters.id}/children`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: ChildPagesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<ChildPages> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetChildPages;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<ChildPages> = {
+        url: `/wiki/api/v2/pages/${parameters.id}/children`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: ChildPagesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -237,24 +285,33 @@ export async function getChildPages(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only custom content that the user has permission to view will be returned.
  */
-export async function getChildCustomContent(
+export function getChildCustomContent(
   client: Client,
   parameters: GetChildCustomContent,
   options?: RequestOptions,
-): Promise<ChildCustomContentGet> {
-  const config: SendRequestOptions<ChildCustomContentGet> = {
-    url: `/wiki/api/v2/custom-content/${parameters.id}/children`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: ChildCustomContentGetSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<ChildCustomContentGet> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetChildCustomContent;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<ChildCustomContentGet> = {
+        url: `/wiki/api/v2/custom-content/${parameters.id}/children`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: ChildCustomContentGetSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -284,22 +341,31 @@ export async function getChildCustomContent(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only content that the user has permission to view will be returned.
  */
-export async function getPageDirectChildren(
+export function getPageDirectChildren(
   client: Client,
   parameters: GetPageDirectChildren,
   options?: RequestOptions,
-): Promise<PageDirectChildren> {
-  const config: SendRequestOptions<PageDirectChildren> = {
-    url: `/wiki/api/v2/pages/${parameters.id}/direct-children`,
-    method: 'GET',
-    searchParams: {
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      sort: parameters.sort,
-    },
-    schema: PageDirectChildrenSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<PageDirectChildren> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPageDirectChildren;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<PageDirectChildren> = {
+        url: `/wiki/api/v2/pages/${parameters.id}/direct-children`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          sort: parameters.sort,
+        },
+        schema: PageDirectChildrenSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

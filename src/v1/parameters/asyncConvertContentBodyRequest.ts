@@ -30,7 +30,7 @@ export const AsyncConvertContentBodyRequestSchema = z.object(ContentBodyCreateSc
    * - `webresource.tags.css` returns common CSS dependencies as html `<style>` tags
    * - `webresource.tags.js` returns common dependencies as html `<script>` and `<style>` tags
    */
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
   /**
    * The space key used for resolving embedded content (page includes, files, and links) in the content body. For
    * example, if the source content contains the link `<ac:link><ri:page ri:content-title="Example page" /><ac:link>`

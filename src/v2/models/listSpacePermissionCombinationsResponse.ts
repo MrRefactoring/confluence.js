@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { apiObject } from '#/core';
 import { BulkTransitionCombinationEntrySchema } from './bulkTransitionCombinationEntry';
 
+/** @experimental */
 export const ListSpacePermissionCombinationsResponseSchema = apiObject({
   /** One page of unassigned permission combinations, sorted by principalCount descending. */
   results: z.array(BulkTransitionCombinationEntrySchema),
@@ -14,4 +15,5 @@ export const ListSpacePermissionCombinationsResponseSchema = apiObject({
   cursor: z.string().nullish(),
 });
 
+/** @experimental */
 export type ListSpacePermissionCombinationsResponse = z.infer<typeof ListSpacePermissionCombinationsResponseSchema>;

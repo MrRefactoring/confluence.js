@@ -3,13 +3,16 @@ import { apiObject } from '#/core';
 import { ContentRestrictionUpdateSchema } from './contentRestrictionUpdate';
 import { GenericLinksSchema } from './genericLinks';
 
+/**
+ * Restrictions to add or update. Supply at least one entry and at most one entry per operation. Both the results
+ * wrapper and a plain array are accepted.
+ */
 export const ContentRestrictionAddOrUpdateArraySchema = z.union([
   apiObject({
     results: z.array(ContentRestrictionUpdateSchema),
     start: z.number().optional(),
     limit: z.number().optional(),
     size: z.number().optional(),
-    /** This property is used by the UI to figure out whether a set of restrictions has changed. */
     restrictionsHash: z.string().optional(),
     _links: GenericLinksSchema.optional(),
   }),

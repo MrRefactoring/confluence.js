@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { apiObject, openEnum } from '#/core';
 
+/** @experimental */
 export const BulkTransitionTaskStatusSchema = apiObject({
   /** The ID of the task. */
   taskId: z.string(),
@@ -10,4 +11,5 @@ export const BulkTransitionTaskStatusSchema = apiObject({
   errorMessage: z.string().nullish(),
 });
 
+/** @experimental */
 export type BulkTransitionTaskStatus = z.infer<typeof BulkTransitionTaskStatusSchema>;

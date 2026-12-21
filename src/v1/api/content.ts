@@ -1,3 +1,5 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
+import { stringify } from '#/cql';
 import { LongTaskSchema, type LongTask } from '../models/longTask';
 import { ContentSchema, type Content } from '../models/content';
 import { ContentArraySchema, type ContentArray } from '../models/contentArray';
@@ -8,9 +10,9 @@ import type { SearchContentByCQL } from '../parameters/searchContentByCQL';
 import type { Client, RequestOptions, SendRequestOptions } from '#/core';
 
 /**
- * Archives a list of pages. The pages to be archived are specified as a list of content IDs. This API accepts the
- * archival request and returns a task ID. The archival process happens asynchronously. Use the /longtask/<taskId> REST
- * API to get the copy task status.
+ * Archives a list of pages. The pages to be archived are specified as a list of content IDs. A request can include at
+ * most 300 page IDs. This API accepts the archival request and returns a task ID. The archival process happens
+ * asynchronously. Use the /longtask/<taskId> REST API to get the archival task status.
  *
  * Each content ID needs to resolve to page objects that are not already in an archived state. The content IDs need not
  * belong to the same space.
@@ -31,6 +33,7 @@ export async function archivePages(
     },
     body: {
       pages: parameters.pages,
+      suppressNotifications: parameters.suppressNotifications,
     },
     schema: LongTaskSchema,
     signal: options?.signal,
@@ -145,24 +148,32 @@ export async function publishSharedDraft(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only content that the user has permission to view will be returned.
  */
-export async function searchContentByCQL(
+export function searchContentByCQL(
   client: Client,
   parameters: SearchContentByCQL,
   options?: RequestOptions,
-): Promise<ContentArray> {
-  const config: SendRequestOptions<ContentArray> = {
-    url: '/wiki/rest/api/content/search',
-    method: 'GET',
-    searchParams: {
-      cql: parameters.cql,
-      cqlcontext: parameters.cqlcontext,
-      expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: ContentArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<ContentArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as SearchContentByCQL;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<ContentArray> = {
+        url: '/wiki/rest/api/content/search',
+        method: 'GET',
+        searchParams: {
+          cql: stringify(parameters.cql),
+          cqlcontext: parameters.cqlcontext,
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: ContentArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

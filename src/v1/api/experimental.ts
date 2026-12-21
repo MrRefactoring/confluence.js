@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { LongTaskSchema, type LongTask } from '../models/longTask';
 import { LabelArraySchema, type LabelArray } from '../models/labelArray';
 import type { DeletePageTree } from '../parameters/deletePageTree';
@@ -21,6 +22,8 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: 'Delete' permission for the space that the
  * content is in.
+ *
+ * @experimental
  */
 export async function deletePageTree(
   client: Client,
@@ -43,25 +46,35 @@ export async function deletePageTree(
 /**
  * Returns a list of labels associated with a space. Can provide a prefix as well as other filters to select different
  * types of labels.
+ *
+ * @experimental
  */
-export async function getLabelsForSpace(
+export function getLabelsForSpace(
   client: Client,
   parameters: GetLabelsForSpace,
   options?: RequestOptions,
-): Promise<LabelArray> {
-  const config: SendRequestOptions<LabelArray> = {
-    url: `/wiki/rest/api/space/${parameters.spaceKey}/label`,
-    method: 'GET',
-    searchParams: {
-      prefix: parameters.prefix,
-      start: parameters.start,
-      limit: parameters.limit,
-    },
-    schema: LabelArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<LabelArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetLabelsForSpace;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<LabelArray> = {
+        url: `/wiki/rest/api/space/${parameters.spaceKey}/label`,
+        method: 'GET',
+        searchParams: {
+          prefix: parameters.prefix,
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: LabelArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -74,6 +87,8 @@ export async function getLabelsForSpace(
  *   labels and replace them with the labels in the request.
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to update the content.
+ *
+ * @experimental
  */
 export async function addLabelsToSpace(
   client: Client,
@@ -94,6 +109,7 @@ export async function addLabelsToSpace(
   return await client.sendRequest(config);
 }
 
+/** @experimental */
 export async function deleteLabelFromSpace(
   client: Client,
   parameters: DeleteLabelFromSpace,

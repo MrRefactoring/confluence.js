@@ -1,3 +1,4 @@
+import { UserQuerySchema } from '#/cql';
 import { z } from 'zod';
 import { openEnum } from '#/core';
 
@@ -12,7 +13,7 @@ export const SearchUserSchema = z.object({
    * cql=user.fullname~jo will return users with nickname/full name starting with "jo" cql=user.accountid="123" will
    * return user with accountId "123"
    */
-  cql: z.string(),
+  cql: UserQuerySchema,
   /** The starting index of the returned users. */
   start: z.number().optional(),
   /** The maximum number of user objects to return per page. Note, this may be restricted by fixed system limits. */
@@ -23,7 +24,7 @@ export const SearchUserSchema = z.object({
    * - `operations` returns the operations for the user, which are used when setting permissions.
    * - `personalSpace` returns the personal space of the user.
    */
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
   /**
    * Filters users by permission type. Use `none` to default to licensed users, `externalCollaborator` for
    * external/guest users, and `all` to include all permission types.

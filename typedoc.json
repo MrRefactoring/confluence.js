@@ -10,10 +10,16 @@
     "src/v2/createV2Client.ts",
     "src/v2/api",
     "src/v2/models",
-    "src/v2/parameters"
+    "src/v2/parameters",
+    "src/server/createServerClient.ts",
+    "src/server/api",
+    "src/server/models",
+    "src/server/parameters",
+    "src/cql/index.ts",
+    "src/tests/index.ts"
   ],
   "entryPointStrategy": "expand",
-  "exclude": ["**/*.test.ts", "**/index.ts"],
+  "exclude": ["**/*.test.ts", "**/api/index.ts", "**/models/index.ts", "**/parameters/index.ts", "src/index.ts", "src/core/index.ts"],
   "tsconfig": "tsconfig.json",
   "out": "docs/api",
   "plugin": ["typedoc-plugin-markdown", "typedoc-vitepress-theme"],

@@ -106,7 +106,11 @@ export * from './contentRestrictionAddOrUpdateArray';
 
 export * from './contentRestrictionArray';
 
+export * from './contentRestrictionGroupInput';
+
 export * from './contentRestrictionUpdate';
+
+export * from './contentRestrictionUserInput';
 
 export * from './contentState';
 
@@ -155,6 +159,10 @@ export * from './genericLinks';
 export * from './genericUserKey';
 
 export * from './genericUserName';
+
+export * from './getAppProperty';
+
+export * from './getAppPropertyKeys';
 
 export * from './getRestrictionsByOperation';
 

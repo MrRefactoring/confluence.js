@@ -1,0 +1,78 @@
+export const fields = {
+  ancestor: { type: 'id', ops: ['eq', 'ne', 'in', 'notIn'] },
+  content: { type: 'id', ops: ['eq', 'ne', 'in', 'notIn'] },
+  id: { type: 'id', ops: ['eq', 'ne', 'in', 'notIn'] },
+  parent: { type: 'id', ops: ['eq', 'ne', 'in', 'notIn'] },
+  created: { type: 'date', ops: ['eq', 'ne', 'gt', 'gte', 'lt', 'lte'] },
+  lastModified: { type: 'date', ops: ['eq', 'ne', 'gt', 'gte', 'lt', 'lte'] },
+  creator: { type: 'account', ops: ['eq', 'ne', 'in', 'notIn'] },
+  contributor: { type: 'account', ops: ['eq', 'ne', 'in', 'notIn'] },
+  favourite: { type: 'account', ops: ['eq', 'ne', 'in', 'notIn'] },
+  mention: { type: 'account', ops: ['eq', 'ne', 'in', 'notIn'] },
+  owner: { type: 'account', ops: ['eq', 'ne', 'in', 'notIn'] },
+  watcher: { type: 'account', ops: ['eq', 'ne', 'in', 'notIn'] },
+  fileExtension: { type: 'string', ops: ['eq', 'ne', 'in', 'notIn'] },
+  label: { type: 'string', ops: ['eq', 'ne', 'in', 'notIn'] },
+  macro: { type: 'string', ops: ['eq', 'ne', 'in', 'notIn'] },
+  pageStatus: { type: 'string', ops: ['eq', 'ne', 'in', 'notIn'] },
+  subtype: { type: 'string', ops: ['eq', 'ne', 'in', 'notIn'] },
+  type: { type: 'kind', ops: ['eq', 'ne', 'in', 'notIn'] },
+  space: { type: 'space', ops: ['eq', 'ne', 'in', 'notIn'] },
+  text: { type: 'string', ops: ['contains', 'notContains'] },
+  title: { type: 'string', ops: ['eq', 'ne', 'contains', 'notContains'] },
+  user: { type: 'account', ops: ['eq', 'ne', 'in', 'notIn'] },
+  'user.accountid': { type: 'account', ops: ['eq', 'ne', 'in', 'notIn'] },
+  'user.userkey': { type: 'account', ops: ['eq', 'ne', 'in', 'notIn'] },
+  'user.fullname': { type: 'string', ops: ['contains', 'notContains'] },
+} as const;
+
+export const named = {
+  currentUser: () => ({ fn: 'currentUser', result: 'account' as const, args: [] }),
+  startOfDay: (increment?: string) => ({
+    fn: 'startOfDay',
+    result: 'date' as const,
+    args: [increment].filter(value => value !== undefined),
+  }),
+  startOfWeek: (increment?: string) => ({
+    fn: 'startOfWeek',
+    result: 'date' as const,
+    args: [increment].filter(value => value !== undefined),
+  }),
+  startOfMonth: (increment?: string) => ({
+    fn: 'startOfMonth',
+    result: 'date' as const,
+    args: [increment].filter(value => value !== undefined),
+  }),
+  startOfYear: (increment?: string) => ({
+    fn: 'startOfYear',
+    result: 'date' as const,
+    args: [increment].filter(value => value !== undefined),
+  }),
+  endOfDay: (increment?: string) => ({
+    fn: 'endOfDay',
+    result: 'date' as const,
+    args: [increment].filter(value => value !== undefined),
+  }),
+  endOfWeek: (increment?: string) => ({
+    fn: 'endOfWeek',
+    result: 'date' as const,
+    args: [increment].filter(value => value !== undefined),
+  }),
+  endOfMonth: (increment?: string) => ({
+    fn: 'endOfMonth',
+    result: 'date' as const,
+    args: [increment].filter(value => value !== undefined),
+  }),
+  endOfYear: (increment?: string) => ({
+    fn: 'endOfYear',
+    result: 'date' as const,
+    args: [increment].filter(value => value !== undefined),
+  }),
+  favouriteSpaces: () => ({ fn: 'favouriteSpaces', result: 'spaces' as const, args: [] }),
+  recentlyViewedSpaces: (limit: number) => ({ fn: 'recentlyViewedSpaces', result: 'spaces' as const, args: [limit] }),
+  recentlyViewedContent: (limit: number, offset: number) => ({
+    fn: 'recentlyViewedContent',
+    result: 'ids' as const,
+    args: [limit, offset],
+  }),
+};

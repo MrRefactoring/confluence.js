@@ -1,0 +1,46 @@
+# confluence.js
+
+Use this ESM package with Node.js 22 or later. You can also use it in a browser.
+Use the named exports from confluence.js.
+Keep API tokens on the server.
+
+## Select a client
+
+Use createV2Client for Confluence Cloud pages, spaces, permissions, and databases.
+Use createV1Client for Cloud search and Connect app properties.
+Set host to the site URL. Omit the Cloud API path.
+For Cloud basic authentication, set type to basic. Supply email and apiToken.
+Use createServerClient for Data Center 9.2 or 10.2.
+Include the context path in host. For a personal access token, set type to bearer and supply token.
+
+## Search
+
+Pass a string, an object, or a builder to the cql parameter.
+Use client.search.searchByCQL for content.
+Use client.search.searchUser for Cloud user fields.
+Use cql.field to select a field. Select an operator that the field supports.
+Use cql.where to start a comparison with an operator string.
+Use and, or, and not to combine conditions.
+Put orderBy on the outer query. Use toString() to inspect the CQL.
+Pass user input as a value. Use cql.raw only for trusted expressions.
+
+```ts
+import { cql } from 'confluence.js'
+const query = cql.field('type').eq('page').and('space', '=', 'ENG')
+const result = await client.search.searchByCQL({ cql: query })
+```
+
+## Pagination
+
+Use await to get the first response.
+Use for await to get each item from a PaginatedResponse.
+The first request starts immediately. The iterator requests subsequent pages when necessary.
+Use break to stop the loop. Pass an AbortSignal in the second argument to cancel a request.
+Use paginatedResponse from confluence.js/tests for mocks.
+
+## References
+
+- [CQL](https://mrrefactoring.github.io/confluence.js/guide/cql)
+- [Fields and functions](https://mrrefactoring.github.io/confluence.js/guide/cql-reference)
+- [Data Center](https://mrrefactoring.github.io/confluence.js/guide/data-center)
+- [API](https://mrrefactoring.github.io/confluence.js/api/)

@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { WatchArraySchema, type WatchArray } from '../models/watchArray';
 import { SpaceWatchArraySchema, type SpaceWatchArray } from '../models/spaceWatchArray';
 import { UserWatchSchema, type UserWatch } from '../models/userWatch';
@@ -28,23 +29,31 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission).
  */
-export async function getWatchesForPage(
+export function getWatchesForPage(
   client: Client,
   parameters: GetWatchesForPage,
   options?: RequestOptions,
-): Promise<WatchArray> {
-  const config: SendRequestOptions<WatchArray> = {
-    url: `/wiki/rest/api/content/${parameters.id}/notification/child-created`,
-    method: 'GET',
-    searchParams: {
-      start: parameters.start,
-      limit: parameters.limit,
-    },
-    schema: WatchArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<WatchArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetWatchesForPage;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<WatchArray> = {
+        url: `/wiki/rest/api/content/${parameters.id}/notification/child-created`,
+        method: 'GET',
+        searchParams: {
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: WatchArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -60,43 +69,59 @@ export async function getWatchesForPage(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission).
  */
-export async function getWatchesForSpace(
+export function getWatchesForSpace(
   client: Client,
   parameters: GetWatchesForSpace,
   options?: RequestOptions,
-): Promise<SpaceWatchArray> {
-  const config: SendRequestOptions<SpaceWatchArray> = {
-    url: `/wiki/rest/api/content/${parameters.id}/notification/created`,
-    method: 'GET',
-    searchParams: {
-      start: parameters.start,
-      limit: parameters.limit,
-    },
-    schema: SpaceWatchArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SpaceWatchArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetWatchesForSpace;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SpaceWatchArray> = {
+        url: `/wiki/rest/api/content/${parameters.id}/notification/created`,
+        method: 'GET',
+        searchParams: {
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: SpaceWatchArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /** Returns a list of watchers of a space */
-export async function getWatchersForSpace(
+export function getWatchersForSpace(
   client: Client,
   parameters: GetWatchersForSpace,
   options?: RequestOptions,
-): Promise<SpaceWatchArray> {
-  const config: SendRequestOptions<SpaceWatchArray> = {
-    url: `/wiki/rest/api/space/${parameters.spaceKey}/watch`,
-    method: 'GET',
-    searchParams: {
-      start: parameters.start,
-      limit: parameters.limit,
-    },
-    schema: SpaceWatchArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SpaceWatchArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetWatchersForSpace;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SpaceWatchArray> = {
+        url: `/wiki/rest/api/space/${parameters.spaceKey}/watch`,
+        method: 'GET',
+        searchParams: {
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: SpaceWatchArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

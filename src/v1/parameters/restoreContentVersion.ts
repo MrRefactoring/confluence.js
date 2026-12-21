@@ -11,7 +11,7 @@ export const RestoreContentVersionSchema = z.object(VersionRestoreSchema.shape).
    * - `collaborators` returns the users that collaborated on the version.
    * - `content` returns the content for the version.
    */
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
 });
 
 export type RestoreContentVersion = z.input<typeof RestoreContentVersionSchema>;

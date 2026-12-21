@@ -13,7 +13,20 @@ export const GetRestrictionsSchema = z.object({
    * - `content` returns the piece of content that the restrictions are applied to.
    */
   expand: z
-    .array(
+    .union([
+      z
+        .array(
+          openEnum([
+            'restrictions.user',
+            'read.restrictions.user',
+            'update.restrictions.user',
+            'restrictions.group',
+            'read.restrictions.group',
+            'update.restrictions.group',
+            'content',
+          ]),
+        )
+        .optional(),
       openEnum([
         'restrictions.user',
         'read.restrictions.user',
@@ -23,7 +36,7 @@ export const GetRestrictionsSchema = z.object({
         'update.restrictions.group',
         'content',
       ]),
-    )
+    ])
     .optional(),
   /** The starting index of the users and groups in the returned restrictions. */
   start: z.number().optional(),

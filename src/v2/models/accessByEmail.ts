@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { apiObject } from '#/core';
 
+/** @experimental */
 export const AccessByEmailSchema = apiObject({
   /** List of emails that do not have access to site. */
   emailsWithoutAccess: z.array(z.string()).optional(),
@@ -10,4 +11,5 @@ export const AccessByEmailSchema = apiObject({
   noAccessEmails: z.array(z.unknown()).optional(),
 });
 
+/** @experimental */
 export type AccessByEmail = z.infer<typeof AccessByEmailSchema>;

@@ -1,4 +1,6 @@
+import type { PaginatedResponse } from '#/core/paginatedResponse';
 import { type ClientConfig, type Client, type RequestOptions, createClient, type Buffer } from '#/core';
+import * as contentPermissions from './api/contentPermissions';
 import * as adminKey from './api/adminKey';
 import * as attachment from './api/attachment';
 import * as label from './api/label';
@@ -30,6 +32,42 @@ import * as classificationLevel from './api/classificationLevel';
 import * as appProperties from './api/appProperties';
 import * as spaceProperties from './api/spaceProperties';
 import type {
+  GetPageRestrictionState,
+  SetPageRestrictionState,
+  GetBlogPostRestrictionState,
+  SetBlogPostRestrictionState,
+  GetDatabaseRestrictionState,
+  SetDatabaseRestrictionState,
+  GetWhiteboardRestrictionState,
+  SetWhiteboardRestrictionState,
+  GetFolderRestrictionState,
+  SetFolderRestrictionState,
+  GetSlideRestrictionState,
+  SetSlideRestrictionState,
+  GetPagePermissions,
+  AddPagePermissions,
+  SetPagePermissions,
+  DeletePagePermissions,
+  GetBlogPostPermissions,
+  AddBlogPostPermissions,
+  SetBlogPostPermissions,
+  DeleteBlogPostPermissions,
+  GetDatabasePermissions,
+  AddDatabasePermissions,
+  SetDatabasePermissions,
+  DeleteDatabasePermissions,
+  GetWhiteboardPermissions,
+  AddWhiteboardPermissions,
+  SetWhiteboardPermissions,
+  DeleteWhiteboardPermissions,
+  GetFolderPermissions,
+  AddFolderPermissions,
+  SetFolderPermissions,
+  DeleteFolderPermissions,
+  GetSlidePermissions,
+  AddSlidePermissions,
+  SetSlidePermissions,
+  DeleteSlidePermissions,
   EnableAdminKey,
   GetAttachments,
   GetAttachmentById,
@@ -189,6 +227,12 @@ import type {
   CreateDatabase,
   GetDatabaseById,
   DeleteDatabase,
+  GetDatabaseFields,
+  GetDatabaseViews,
+  GetDatabaseEntryById,
+  GetDatabaseEntries,
+  CreateDatabaseEntries,
+  UpdateDatabaseEntries,
   CreateSmartLink,
   GetSmartLinkById,
   DeleteSmartLink,
@@ -244,6 +288,14 @@ import type {
   DeleteSpacePropertyById,
 } from './parameters';
 import type {
+  RestrictionState,
+  PagePermissions,
+  ContentPermissions,
+  BlogPostPermissions,
+  DatabasePermissions,
+  WhiteboardPermissions,
+  FolderPermissions,
+  SlidePermissions,
   AdminKey,
   Attachments,
   Attachment,
@@ -330,6 +382,11 @@ import type {
   FolderAncestors,
   PageAncestors,
   Database,
+  DatabaseFieldList,
+  DatabaseViewList,
+  DatabaseEntrySingle,
+  DatabaseEntryList,
+  DatabaseEntryWrite,
   SmartLink,
   Folder,
   Spaces,
@@ -364,6 +421,131 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
   const client = createClient(clientConfig);
 
   return {
+    contentPermissions: {
+      getPageRestrictionState: (
+        parameters: GetPageRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.getPageRestrictionState(client, parameters, options),
+      setPageRestrictionState: (
+        parameters: SetPageRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.setPageRestrictionState(client, parameters, options),
+      getBlogPostRestrictionState: (
+        parameters: GetBlogPostRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.getBlogPostRestrictionState(client, parameters, options),
+      setBlogPostRestrictionState: (
+        parameters: SetBlogPostRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.setBlogPostRestrictionState(client, parameters, options),
+      getDatabaseRestrictionState: (
+        parameters: GetDatabaseRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.getDatabaseRestrictionState(client, parameters, options),
+      setDatabaseRestrictionState: (
+        parameters: SetDatabaseRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.setDatabaseRestrictionState(client, parameters, options),
+      getWhiteboardRestrictionState: (
+        parameters: GetWhiteboardRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.getWhiteboardRestrictionState(client, parameters, options),
+      setWhiteboardRestrictionState: (
+        parameters: SetWhiteboardRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.setWhiteboardRestrictionState(client, parameters, options),
+      getFolderRestrictionState: (
+        parameters: GetFolderRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.getFolderRestrictionState(client, parameters, options),
+      setFolderRestrictionState: (
+        parameters: SetFolderRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.setFolderRestrictionState(client, parameters, options),
+      getSlideRestrictionState: (
+        parameters: GetSlideRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.getSlideRestrictionState(client, parameters, options),
+      setSlideRestrictionState: (
+        parameters: SetSlideRestrictionState,
+        options?: RequestOptions,
+      ): Promise<RestrictionState> => contentPermissions.setSlideRestrictionState(client, parameters, options),
+      getPagePermissions: (
+        parameters: GetPagePermissions,
+        options?: RequestOptions,
+      ): PaginatedResponse<PagePermissions> => contentPermissions.getPagePermissions(client, parameters, options),
+      addPagePermissions: (parameters: AddPagePermissions, options?: RequestOptions): Promise<ContentPermissions> =>
+        contentPermissions.addPagePermissions(client, parameters, options),
+      setPagePermissions: (parameters: SetPagePermissions, options?: RequestOptions): Promise<ContentPermissions> =>
+        contentPermissions.setPagePermissions(client, parameters, options),
+      deletePagePermissions: (parameters: DeletePagePermissions, options?: RequestOptions): Promise<void> =>
+        contentPermissions.deletePagePermissions(client, parameters, options),
+      getBlogPostPermissions: (
+        parameters: GetBlogPostPermissions,
+        options?: RequestOptions,
+      ): PaginatedResponse<BlogPostPermissions> =>
+        contentPermissions.getBlogPostPermissions(client, parameters, options),
+      addBlogPostPermissions: (
+        parameters: AddBlogPostPermissions,
+        options?: RequestOptions,
+      ): Promise<ContentPermissions> => contentPermissions.addBlogPostPermissions(client, parameters, options),
+      setBlogPostPermissions: (
+        parameters: SetBlogPostPermissions,
+        options?: RequestOptions,
+      ): Promise<ContentPermissions> => contentPermissions.setBlogPostPermissions(client, parameters, options),
+      deleteBlogPostPermissions: (parameters: DeleteBlogPostPermissions, options?: RequestOptions): Promise<void> =>
+        contentPermissions.deleteBlogPostPermissions(client, parameters, options),
+      getDatabasePermissions: (
+        parameters: GetDatabasePermissions,
+        options?: RequestOptions,
+      ): PaginatedResponse<DatabasePermissions> =>
+        contentPermissions.getDatabasePermissions(client, parameters, options),
+      addDatabasePermissions: (
+        parameters: AddDatabasePermissions,
+        options?: RequestOptions,
+      ): Promise<ContentPermissions> => contentPermissions.addDatabasePermissions(client, parameters, options),
+      setDatabasePermissions: (
+        parameters: SetDatabasePermissions,
+        options?: RequestOptions,
+      ): Promise<ContentPermissions> => contentPermissions.setDatabasePermissions(client, parameters, options),
+      deleteDatabasePermissions: (parameters: DeleteDatabasePermissions, options?: RequestOptions): Promise<void> =>
+        contentPermissions.deleteDatabasePermissions(client, parameters, options),
+      getWhiteboardPermissions: (
+        parameters: GetWhiteboardPermissions,
+        options?: RequestOptions,
+      ): PaginatedResponse<WhiteboardPermissions> =>
+        contentPermissions.getWhiteboardPermissions(client, parameters, options),
+      addWhiteboardPermissions: (
+        parameters: AddWhiteboardPermissions,
+        options?: RequestOptions,
+      ): Promise<ContentPermissions> => contentPermissions.addWhiteboardPermissions(client, parameters, options),
+      setWhiteboardPermissions: (
+        parameters: SetWhiteboardPermissions,
+        options?: RequestOptions,
+      ): Promise<ContentPermissions> => contentPermissions.setWhiteboardPermissions(client, parameters, options),
+      deleteWhiteboardPermissions: (parameters: DeleteWhiteboardPermissions, options?: RequestOptions): Promise<void> =>
+        contentPermissions.deleteWhiteboardPermissions(client, parameters, options),
+      getFolderPermissions: (
+        parameters: GetFolderPermissions,
+        options?: RequestOptions,
+      ): PaginatedResponse<FolderPermissions> => contentPermissions.getFolderPermissions(client, parameters, options),
+      addFolderPermissions: (parameters: AddFolderPermissions, options?: RequestOptions): Promise<ContentPermissions> =>
+        contentPermissions.addFolderPermissions(client, parameters, options),
+      setFolderPermissions: (parameters: SetFolderPermissions, options?: RequestOptions): Promise<ContentPermissions> =>
+        contentPermissions.setFolderPermissions(client, parameters, options),
+      deleteFolderPermissions: (parameters: DeleteFolderPermissions, options?: RequestOptions): Promise<void> =>
+        contentPermissions.deleteFolderPermissions(client, parameters, options),
+      getSlidePermissions: (
+        parameters: GetSlidePermissions,
+        options?: RequestOptions,
+      ): PaginatedResponse<SlidePermissions> => contentPermissions.getSlidePermissions(client, parameters, options),
+      addSlidePermissions: (parameters: AddSlidePermissions, options?: RequestOptions): Promise<ContentPermissions> =>
+        contentPermissions.addSlidePermissions(client, parameters, options),
+      setSlidePermissions: (parameters: SetSlidePermissions, options?: RequestOptions): Promise<ContentPermissions> =>
+        contentPermissions.setSlidePermissions(client, parameters, options),
+      deleteSlidePermissions: (parameters: DeleteSlidePermissions, options?: RequestOptions): Promise<void> =>
+        contentPermissions.deleteSlidePermissions(client, parameters, options),
+    },
     adminKey: {
       getAdminKey: (options?: RequestOptions): Promise<AdminKey> => adminKey.getAdminKey(client, options),
       enableAdminKey: (parameters: EnableAdminKey, options?: RequestOptions): Promise<AdminKey> =>
@@ -371,7 +553,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       disableAdminKey: (options?: RequestOptions): Promise<void> => adminKey.disableAdminKey(client, options),
     },
     attachment: {
-      getAttachments: (parameters?: GetAttachments, options?: RequestOptions): Promise<Attachments> =>
+      getAttachments: (parameters?: GetAttachments, options?: RequestOptions): PaginatedResponse<Attachments> =>
         attachment.getAttachments(client, parameters, options),
       getAttachmentById: (parameters: GetAttachmentById, options?: RequestOptions): Promise<Attachment> =>
         attachment.getAttachmentById(client, parameters, options),
@@ -380,37 +562,44 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getBlogpostAttachments: (
         parameters: GetBlogpostAttachments,
         options?: RequestOptions,
-      ): Promise<BlogpostAttachments> => attachment.getBlogpostAttachments(client, parameters, options),
+      ): PaginatedResponse<BlogpostAttachments> => attachment.getBlogpostAttachments(client, parameters, options),
       getCustomContentAttachments: (
         parameters: GetCustomContentAttachments,
         options?: RequestOptions,
-      ): Promise<CustomContentAttachments> => attachment.getCustomContentAttachments(client, parameters, options),
-      getLabelAttachments: (parameters: GetLabelAttachments, options?: RequestOptions): Promise<LabelAttachments> =>
-        attachment.getLabelAttachments(client, parameters, options),
-      getPageAttachments: (parameters: GetPageAttachments, options?: RequestOptions): Promise<PageAttachments> =>
-        attachment.getPageAttachments(client, parameters, options),
+      ): PaginatedResponse<CustomContentAttachments> =>
+        attachment.getCustomContentAttachments(client, parameters, options),
+      getLabelAttachments: (
+        parameters: GetLabelAttachments,
+        options?: RequestOptions,
+      ): PaginatedResponse<LabelAttachments> => attachment.getLabelAttachments(client, parameters, options),
+      getPageAttachments: (
+        parameters: GetPageAttachments,
+        options?: RequestOptions,
+      ): PaginatedResponse<PageAttachments> => attachment.getPageAttachments(client, parameters, options),
       getAttachmentThumbnailById: (parameters: GetAttachmentThumbnailById, options?: RequestOptions): Promise<Buffer> =>
         attachment.getAttachmentThumbnailById(client, parameters, options),
     },
     label: {
-      getAttachmentLabels: (parameters: GetAttachmentLabels, options?: RequestOptions): Promise<AttachmentLabels> =>
-        label.getAttachmentLabels(client, parameters, options),
-      getBlogPostLabels: (parameters: GetBlogPostLabels, options?: RequestOptions): Promise<BlogPostLabels> =>
+      getAttachmentLabels: (
+        parameters: GetAttachmentLabels,
+        options?: RequestOptions,
+      ): PaginatedResponse<AttachmentLabels> => label.getAttachmentLabels(client, parameters, options),
+      getBlogPostLabels: (parameters: GetBlogPostLabels, options?: RequestOptions): PaginatedResponse<BlogPostLabels> =>
         label.getBlogPostLabels(client, parameters, options),
       getCustomContentLabels: (
         parameters: GetCustomContentLabels,
         options?: RequestOptions,
-      ): Promise<CustomContentLabels> => label.getCustomContentLabels(client, parameters, options),
-      getLabels: (parameters?: GetLabels, options?: RequestOptions): Promise<Labels> =>
+      ): PaginatedResponse<CustomContentLabels> => label.getCustomContentLabels(client, parameters, options),
+      getLabels: (parameters?: GetLabels, options?: RequestOptions): PaginatedResponse<Labels> =>
         label.getLabels(client, parameters, options),
-      getPageLabels: (parameters: GetPageLabels, options?: RequestOptions): Promise<PageLabels> =>
+      getPageLabels: (parameters: GetPageLabels, options?: RequestOptions): PaginatedResponse<PageLabels> =>
         label.getPageLabels(client, parameters, options),
-      getSpaceLabels: (parameters: GetSpaceLabels, options?: RequestOptions): Promise<SpaceLabels> =>
+      getSpaceLabels: (parameters: GetSpaceLabels, options?: RequestOptions): PaginatedResponse<SpaceLabels> =>
         label.getSpaceLabels(client, parameters, options),
       getSpaceContentLabels: (
         parameters: GetSpaceContentLabels,
         options?: RequestOptions,
-      ): Promise<SpaceContentLabels> => label.getSpaceContentLabels(client, parameters, options),
+      ): PaginatedResponse<SpaceContentLabels> => label.getSpaceContentLabels(client, parameters, options),
     },
     operation: {
       getAttachmentOperations: (
@@ -456,19 +645,21 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getAttachmentVersions: (
         parameters: GetAttachmentVersions,
         options?: RequestOptions,
-      ): Promise<AttachmentVersions> => version.getAttachmentVersions(client, parameters, options),
-      getBlogPostVersions: (parameters: GetBlogPostVersions, options?: RequestOptions): Promise<BlogPostVersions> =>
-        version.getBlogPostVersions(client, parameters, options),
-      getPageVersions: (parameters: GetPageVersions, options?: RequestOptions): Promise<PageVersions> =>
+      ): PaginatedResponse<AttachmentVersions> => version.getAttachmentVersions(client, parameters, options),
+      getBlogPostVersions: (
+        parameters: GetBlogPostVersions,
+        options?: RequestOptions,
+      ): PaginatedResponse<BlogPostVersions> => version.getBlogPostVersions(client, parameters, options),
+      getPageVersions: (parameters: GetPageVersions, options?: RequestOptions): PaginatedResponse<PageVersions> =>
         version.getPageVersions(client, parameters, options),
       getFooterCommentVersions: (
         parameters: GetFooterCommentVersions,
         options?: RequestOptions,
-      ): Promise<FooterCommentVersions> => version.getFooterCommentVersions(client, parameters, options),
+      ): PaginatedResponse<FooterCommentVersions> => version.getFooterCommentVersions(client, parameters, options),
       getInlineCommentVersions: (
         parameters: GetInlineCommentVersions,
         options?: RequestOptions,
-      ): Promise<InlineCommentVersions> => version.getInlineCommentVersions(client, parameters, options),
+      ): PaginatedResponse<InlineCommentVersions> => version.getInlineCommentVersions(client, parameters, options),
       getAttachmentVersionDetails: (
         parameters: GetAttachmentVersionDetails,
         options?: RequestOptions,
@@ -482,7 +673,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getCustomContentVersions: (
         parameters: GetCustomContentVersions,
         options?: RequestOptions,
-      ): Promise<CustomContentVersions> => version.getCustomContentVersions(client, parameters, options),
+      ): PaginatedResponse<CustomContentVersions> => version.getCustomContentVersions(client, parameters, options),
       getCustomContentVersionDetails: (
         parameters: GetCustomContentVersionDetails,
         options?: RequestOptions,
@@ -500,43 +691,47 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getAttachmentComments: (
         parameters: GetAttachmentComments,
         options?: RequestOptions,
-      ): Promise<AttachmentComments> => comment.getAttachmentComments(client, parameters, options),
+      ): PaginatedResponse<AttachmentComments> => comment.getAttachmentComments(client, parameters, options),
       getCustomContentComments: (
         parameters: GetCustomContentComments,
         options?: RequestOptions,
-      ): Promise<CustomContentComments> => comment.getCustomContentComments(client, parameters, options),
+      ): PaginatedResponse<CustomContentComments> => comment.getCustomContentComments(client, parameters, options),
       getPageFooterComments: (
         parameters: GetPageFooterComments,
         options?: RequestOptions,
-      ): Promise<PageFooterComments> => comment.getPageFooterComments(client, parameters, options),
+      ): PaginatedResponse<PageFooterComments> => comment.getPageFooterComments(client, parameters, options),
       getPageInlineComments: (
         parameters: GetPageInlineComments,
         options?: RequestOptions,
-      ): Promise<PageInlineComments> => comment.getPageInlineComments(client, parameters, options),
+      ): PaginatedResponse<PageInlineComments> => comment.getPageInlineComments(client, parameters, options),
       getBlogPostFooterComments: (
         parameters: GetBlogPostFooterComments,
         options?: RequestOptions,
-      ): Promise<BlogPostFooterComments> => comment.getBlogPostFooterComments(client, parameters, options),
+      ): PaginatedResponse<BlogPostFooterComments> => comment.getBlogPostFooterComments(client, parameters, options),
       getBlogPostInlineComments: (
         parameters: GetBlogPostInlineComments,
         options?: RequestOptions,
-      ): Promise<BlogPostInlineComments> => comment.getBlogPostInlineComments(client, parameters, options),
-      getFooterComments: (parameters?: GetFooterComments, options?: RequestOptions): Promise<FooterComments> =>
-        comment.getFooterComments(client, parameters, options),
+      ): PaginatedResponse<BlogPostInlineComments> => comment.getBlogPostInlineComments(client, parameters, options),
+      getFooterComments: (
+        parameters?: GetFooterComments,
+        options?: RequestOptions,
+      ): PaginatedResponse<FooterComments> => comment.getFooterComments(client, parameters, options),
       createFooterComment: (parameters: CreateFooterComment, options?: RequestOptions): Promise<FooterComment> =>
         comment.createFooterComment(client, parameters, options),
       getFooterCommentChildren: (
         parameters: GetFooterCommentChildren,
         options?: RequestOptions,
-      ): Promise<FooterCommentChildren> => comment.getFooterCommentChildren(client, parameters, options),
-      getInlineComments: (parameters?: GetInlineComments, options?: RequestOptions): Promise<InlineComments> =>
-        comment.getInlineComments(client, parameters, options),
+      ): PaginatedResponse<FooterCommentChildren> => comment.getFooterCommentChildren(client, parameters, options),
+      getInlineComments: (
+        parameters?: GetInlineComments,
+        options?: RequestOptions,
+      ): PaginatedResponse<InlineComments> => comment.getInlineComments(client, parameters, options),
       createInlineComment: (parameters: CreateInlineComment, options?: RequestOptions): Promise<InlineComment> =>
         comment.createInlineComment(client, parameters, options),
       getInlineCommentChildren: (
         parameters: GetInlineCommentChildren,
         options?: RequestOptions,
-      ): Promise<InlineCommentChildrenGet> => comment.getInlineCommentChildren(client, parameters, options),
+      ): PaginatedResponse<InlineCommentChildrenGet> => comment.getInlineCommentChildren(client, parameters, options),
       getFooterCommentById: (parameters: GetFooterCommentById, options?: RequestOptions): Promise<FooterComment> =>
         comment.getFooterCommentById(client, parameters, options),
       updateFooterComment: (parameters: UpdateFooterComment, options?: RequestOptions): Promise<FooterComment> =>
@@ -551,7 +746,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
         comment.deleteInlineComment(client, parameters, options),
     },
     blogPost: {
-      getBlogPosts: (parameters?: GetBlogPosts, options?: RequestOptions): Promise<BlogPosts> =>
+      getBlogPosts: (parameters?: GetBlogPosts, options?: RequestOptions): PaginatedResponse<BlogPosts> =>
         blogPost.getBlogPosts(client, parameters, options),
       createBlogPost: (parameters: CreateBlogPost, options?: RequestOptions): Promise<BlogPost> =>
         blogPost.createBlogPost(client, parameters, options),
@@ -561,21 +756,23 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
         blogPost.updateBlogPost(client, parameters, options),
       deleteBlogPost: (parameters: DeleteBlogPost, options?: RequestOptions): Promise<void> =>
         blogPost.deleteBlogPost(client, parameters, options),
-      getLabelBlogPosts: (parameters: GetLabelBlogPosts, options?: RequestOptions): Promise<LabelBlogPosts> =>
+      getLabelBlogPosts: (parameters: GetLabelBlogPosts, options?: RequestOptions): PaginatedResponse<LabelBlogPosts> =>
         blogPost.getLabelBlogPosts(client, parameters, options),
-      getBlogPostsInSpace: (parameters: GetBlogPostsInSpace, options?: RequestOptions): Promise<BlogPostsInSpace> =>
-        blogPost.getBlogPostsInSpace(client, parameters, options),
+      getBlogPostsInSpace: (
+        parameters: GetBlogPostsInSpace,
+        options?: RequestOptions,
+      ): PaginatedResponse<BlogPostsInSpace> => blogPost.getBlogPostsInSpace(client, parameters, options),
     },
     customContent: {
       getCustomContentByTypeInBlogPost: (
         parameters: GetCustomContentByTypeInBlogPost,
         options?: RequestOptions,
-      ): Promise<CustomContentByTypeInBlogPost> =>
+      ): PaginatedResponse<CustomContentByTypeInBlogPost> =>
         customContent.getCustomContentByTypeInBlogPost(client, parameters, options),
       getCustomContentByType: (
         parameters: GetCustomContentByType,
         options?: RequestOptions,
-      ): Promise<CustomContentByType> => customContent.getCustomContentByType(client, parameters, options),
+      ): PaginatedResponse<CustomContentByType> => customContent.getCustomContentByType(client, parameters, options),
       createCustomContent: (parameters: CreateCustomContent, options?: RequestOptions): Promise<CustomContent> =>
         customContent.createCustomContent(client, parameters, options),
       getCustomContentById: (parameters: GetCustomContentById, options?: RequestOptions): Promise<CustomContent> =>
@@ -587,30 +784,37 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getCustomContentByTypeInPage: (
         parameters: GetCustomContentByTypeInPage,
         options?: RequestOptions,
-      ): Promise<CustomContentByTypeInPage> => customContent.getCustomContentByTypeInPage(client, parameters, options),
+      ): PaginatedResponse<CustomContentByTypeInPage> =>
+        customContent.getCustomContentByTypeInPage(client, parameters, options),
       getCustomContentByTypeInSpace: (
         parameters: GetCustomContentByTypeInSpace,
         options?: RequestOptions,
-      ): Promise<CustomContentByTypeInSpace> =>
+      ): PaginatedResponse<CustomContentByTypeInSpace> =>
         customContent.getCustomContentByTypeInSpace(client, parameters, options),
     },
     like: {
       getBlogPostLikeCount: (parameters: GetBlogPostLikeCount, options?: RequestOptions): Promise<BlogPostLikeCount> =>
         like.getBlogPostLikeCount(client, parameters, options),
-      getBlogPostLikeUsers: (parameters: GetBlogPostLikeUsers, options?: RequestOptions): Promise<BlogPostLikeUsers> =>
-        like.getBlogPostLikeUsers(client, parameters, options),
+      getBlogPostLikeUsers: (
+        parameters: GetBlogPostLikeUsers,
+        options?: RequestOptions,
+      ): PaginatedResponse<BlogPostLikeUsers> => like.getBlogPostLikeUsers(client, parameters, options),
       getPageLikeCount: (parameters: GetPageLikeCount, options?: RequestOptions): Promise<PageLikeCount> =>
         like.getPageLikeCount(client, parameters, options),
-      getPageLikeUsers: (parameters: GetPageLikeUsers, options?: RequestOptions): Promise<PageLikeUsers> =>
+      getPageLikeUsers: (parameters: GetPageLikeUsers, options?: RequestOptions): PaginatedResponse<PageLikeUsers> =>
         like.getPageLikeUsers(client, parameters, options),
       getFooterLikeCount: (parameters: GetFooterLikeCount, options?: RequestOptions): Promise<FooterLikeCount> =>
         like.getFooterLikeCount(client, parameters, options),
-      getFooterLikeUsers: (parameters: GetFooterLikeUsers, options?: RequestOptions): Promise<FooterLikeUsers> =>
-        like.getFooterLikeUsers(client, parameters, options),
+      getFooterLikeUsers: (
+        parameters: GetFooterLikeUsers,
+        options?: RequestOptions,
+      ): PaginatedResponse<FooterLikeUsers> => like.getFooterLikeUsers(client, parameters, options),
       getInlineLikeCount: (parameters: GetInlineLikeCount, options?: RequestOptions): Promise<InlineLikeCount> =>
         like.getInlineLikeCount(client, parameters, options),
-      getInlineLikeUsers: (parameters: GetInlineLikeUsers, options?: RequestOptions): Promise<InlineLikeUsers> =>
-        like.getInlineLikeUsers(client, parameters, options),
+      getInlineLikeUsers: (
+        parameters: GetInlineLikeUsers,
+        options?: RequestOptions,
+      ): PaginatedResponse<InlineLikeUsers> => like.getInlineLikeUsers(client, parameters, options),
     },
     content: {
       convertContentIdsToContentTypes: (
@@ -619,9 +823,9 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       ): Promise<ContentIdToContentType> => content.convertContentIdsToContentTypes(client, parameters, options),
     },
     page: {
-      getLabelPages: (parameters: GetLabelPages, options?: RequestOptions): Promise<LabelPages> =>
+      getLabelPages: (parameters: GetLabelPages, options?: RequestOptions): PaginatedResponse<LabelPages> =>
         page.getLabelPages(client, parameters, options),
-      getPages: (parameters?: GetPages, options?: RequestOptions): Promise<Pages> =>
+      getPages: (parameters?: GetPages, options?: RequestOptions): PaginatedResponse<Pages> =>
         page.getPages(client, parameters, options),
       createPage: (parameters: CreatePage, options?: RequestOptions): Promise<Page> =>
         page.createPage(client, parameters, options),
@@ -633,7 +837,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
         page.deletePage(client, parameters, options),
       updatePageTitle: (parameters: UpdatePageTitle, options?: RequestOptions): Promise<Page> =>
         page.updatePageTitle(client, parameters, options),
-      getPagesInSpace: (parameters: GetPagesInSpace, options?: RequestOptions): Promise<PagesInSpace> =>
+      getPagesInSpace: (parameters: GetPagesInSpace, options?: RequestOptions): PaginatedResponse<PagesInSpace> =>
         page.getPagesInSpace(client, parameters, options),
     },
     redactions: {
@@ -654,7 +858,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getWhiteboardContentProperties: (
         parameters: GetWhiteboardContentProperties,
         options?: RequestOptions,
-      ): Promise<WhiteboardContentProperties> =>
+      ): PaginatedResponse<WhiteboardContentProperties> =>
         contentProperties.getWhiteboardContentProperties(client, parameters, options),
       createWhiteboardProperty: (
         parameters: CreateWhiteboardProperty,
@@ -663,7 +867,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getDatabaseContentProperties: (
         parameters: GetDatabaseContentProperties,
         options?: RequestOptions,
-      ): Promise<DatabaseContentProperties> =>
+      ): PaginatedResponse<DatabaseContentProperties> =>
         contentProperties.getDatabaseContentProperties(client, parameters, options),
       createDatabaseProperty: (
         parameters: CreateDatabaseProperty,
@@ -672,7 +876,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getSmartLinkContentProperties: (
         parameters: GetSmartLinkContentProperties,
         options?: RequestOptions,
-      ): Promise<SmartLinkContentProperties> =>
+      ): PaginatedResponse<SmartLinkContentProperties> =>
         contentProperties.getSmartLinkContentProperties(client, parameters, options),
       createSmartLinkProperty: (
         parameters: CreateSmartLinkProperty,
@@ -681,13 +885,14 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getFolderContentProperties: (
         parameters: GetFolderContentProperties,
         options?: RequestOptions,
-      ): Promise<FolderContentProperties> => contentProperties.getFolderContentProperties(client, parameters, options),
+      ): PaginatedResponse<FolderContentProperties> =>
+        contentProperties.getFolderContentProperties(client, parameters, options),
       createFolderProperty: (parameters: CreateFolderProperty, options?: RequestOptions): Promise<ContentProperty> =>
         contentProperties.createFolderProperty(client, parameters, options),
       getAttachmentContentProperties: (
         parameters: GetAttachmentContentProperties,
         options?: RequestOptions,
-      ): Promise<AttachmentContentProperties> =>
+      ): PaginatedResponse<AttachmentContentProperties> =>
         contentProperties.getAttachmentContentProperties(client, parameters, options),
       createAttachmentProperty: (
         parameters: CreateAttachmentProperty,
@@ -708,7 +913,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getBlogpostContentProperties: (
         parameters: GetBlogpostContentProperties,
         options?: RequestOptions,
-      ): Promise<BlogpostContentProperties> =>
+      ): PaginatedResponse<BlogpostContentProperties> =>
         contentProperties.getBlogpostContentProperties(client, parameters, options),
       createBlogpostProperty: (
         parameters: CreateBlogpostProperty,
@@ -727,7 +932,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getCustomContentContentProperties: (
         parameters: GetCustomContentContentProperties,
         options?: RequestOptions,
-      ): Promise<CustomContentContentProperties> =>
+      ): PaginatedResponse<CustomContentContentProperties> =>
         contentProperties.getCustomContentContentProperties(client, parameters, options),
       createCustomContentProperty: (
         parameters: CreateCustomContentProperty,
@@ -749,7 +954,8 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getPageContentProperties: (
         parameters: GetPageContentProperties,
         options?: RequestOptions,
-      ): Promise<PageContentProperties> => contentProperties.getPageContentProperties(client, parameters, options),
+      ): PaginatedResponse<PageContentProperties> =>
+        contentProperties.getPageContentProperties(client, parameters, options),
       createPageProperty: (parameters: CreatePageProperty, options?: RequestOptions): Promise<ContentProperty> =>
         contentProperties.createPageProperty(client, parameters, options),
       getPageContentPropertiesById: (
@@ -807,7 +1013,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getCommentContentProperties: (
         parameters: GetCommentContentProperties,
         options?: RequestOptions,
-      ): Promise<CommentContentProperties> =>
+      ): PaginatedResponse<CommentContentProperties> =>
         contentProperties.getCommentContentProperties(client, parameters, options),
       createCommentProperty: (parameters: CreateCommentProperty, options?: RequestOptions): Promise<ContentProperty> =>
         contentProperties.createCommentProperty(client, parameters, options),
@@ -826,47 +1032,53 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getWhiteboardDirectChildren: (
         parameters: GetWhiteboardDirectChildren,
         options?: RequestOptions,
-      ): Promise<WhiteboardDirectChildren> => children.getWhiteboardDirectChildren(client, parameters, options),
+      ): PaginatedResponse<WhiteboardDirectChildren> =>
+        children.getWhiteboardDirectChildren(client, parameters, options),
       getDatabaseDirectChildren: (
         parameters: GetDatabaseDirectChildren,
         options?: RequestOptions,
-      ): Promise<DatabaseDirectChildren> => children.getDatabaseDirectChildren(client, parameters, options),
+      ): PaginatedResponse<DatabaseDirectChildren> => children.getDatabaseDirectChildren(client, parameters, options),
       getSmartLinkDirectChildren: (
         parameters: GetSmartLinkDirectChildren,
         options?: RequestOptions,
-      ): Promise<SmartLinkDirectChildren> => children.getSmartLinkDirectChildren(client, parameters, options),
+      ): PaginatedResponse<SmartLinkDirectChildren> => children.getSmartLinkDirectChildren(client, parameters, options),
       getFolderDirectChildren: (
         parameters: GetFolderDirectChildren,
         options?: RequestOptions,
-      ): Promise<FolderDirectChildren> => children.getFolderDirectChildren(client, parameters, options),
-      getChildPages: (parameters: GetChildPages, options?: RequestOptions): Promise<ChildPages> =>
+      ): PaginatedResponse<FolderDirectChildren> => children.getFolderDirectChildren(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
+      getChildPages: (parameters: GetChildPages, options?: RequestOptions): PaginatedResponse<ChildPages> =>
         children.getChildPages(client, parameters, options),
       getChildCustomContent: (
         parameters: GetChildCustomContent,
         options?: RequestOptions,
-      ): Promise<ChildCustomContentGet> => children.getChildCustomContent(client, parameters, options),
+      ): PaginatedResponse<ChildCustomContentGet> => children.getChildCustomContent(client, parameters, options),
       getPageDirectChildren: (
         parameters: GetPageDirectChildren,
         options?: RequestOptions,
-      ): Promise<PageDirectChildren> => children.getPageDirectChildren(client, parameters, options),
+      ): PaginatedResponse<PageDirectChildren> => children.getPageDirectChildren(client, parameters, options),
     },
     descendants: {
       getWhiteboardDescendants: (
         parameters: GetWhiteboardDescendants,
         options?: RequestOptions,
-      ): Promise<WhiteboardDescendants> => descendants.getWhiteboardDescendants(client, parameters, options),
+      ): PaginatedResponse<WhiteboardDescendants> => descendants.getWhiteboardDescendants(client, parameters, options),
       getDatabaseDescendants: (
         parameters: GetDatabaseDescendants,
         options?: RequestOptions,
-      ): Promise<DatabaseDescendants> => descendants.getDatabaseDescendants(client, parameters, options),
+      ): PaginatedResponse<DatabaseDescendants> => descendants.getDatabaseDescendants(client, parameters, options),
       getSmartLinkDescendants: (
         parameters: GetSmartLinkDescendants,
         options?: RequestOptions,
-      ): Promise<SmartLinkDescendants> => descendants.getSmartLinkDescendants(client, parameters, options),
-      getFolderDescendants: (parameters: GetFolderDescendants, options?: RequestOptions): Promise<FolderDescendants> =>
-        descendants.getFolderDescendants(client, parameters, options),
-      getPageDescendants: (parameters: GetPageDescendants, options?: RequestOptions): Promise<PageDescendants> =>
-        descendants.getPageDescendants(client, parameters, options),
+      ): PaginatedResponse<SmartLinkDescendants> => descendants.getSmartLinkDescendants(client, parameters, options),
+      getFolderDescendants: (
+        parameters: GetFolderDescendants,
+        options?: RequestOptions,
+      ): PaginatedResponse<FolderDescendants> => descendants.getFolderDescendants(client, parameters, options),
+      getPageDescendants: (
+        parameters: GetPageDescendants,
+        options?: RequestOptions,
+      ): PaginatedResponse<PageDescendants> => descendants.getPageDescendants(client, parameters, options),
     },
     ancestors: {
       getWhiteboardAncestors: (
@@ -891,6 +1103,34 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
         database.getDatabaseById(client, parameters, options),
       deleteDatabase: (parameters: DeleteDatabase, options?: RequestOptions): Promise<void> =>
         database.deleteDatabase(client, parameters, options),
+      /** @experimental */
+      getDatabaseFields: (
+        parameters: GetDatabaseFields,
+        options?: RequestOptions,
+      ): PaginatedResponse<DatabaseFieldList> => database.getDatabaseFields(client, parameters, options),
+      /** @experimental */
+      getDatabaseViews: (parameters: GetDatabaseViews, options?: RequestOptions): PaginatedResponse<DatabaseViewList> =>
+        database.getDatabaseViews(client, parameters, options),
+      /** @experimental */
+      getDatabaseEntryById: (
+        parameters: GetDatabaseEntryById,
+        options?: RequestOptions,
+      ): Promise<DatabaseEntrySingle> => database.getDatabaseEntryById(client, parameters, options),
+      /** @experimental */
+      getDatabaseEntries: (
+        parameters: GetDatabaseEntries,
+        options?: RequestOptions,
+      ): PaginatedResponse<DatabaseEntryList> => database.getDatabaseEntries(client, parameters, options),
+      /** @experimental */
+      createDatabaseEntries: (
+        parameters: CreateDatabaseEntries,
+        options?: RequestOptions,
+      ): Promise<DatabaseEntryWrite> => database.createDatabaseEntries(client, parameters, options),
+      /** @experimental */
+      updateDatabaseEntries: (
+        parameters: UpdateDatabaseEntries,
+        options?: RequestOptions,
+      ): Promise<DatabaseEntryWrite> => database.updateDatabaseEntries(client, parameters, options),
     },
     smartLink: {
       createSmartLink: (parameters: CreateSmartLink, options?: RequestOptions): Promise<SmartLink> =>
@@ -909,7 +1149,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
         folder.deleteFolder(client, parameters, options),
     },
     space: {
-      getSpaces: (parameters?: GetSpaces, options?: RequestOptions): Promise<Spaces> =>
+      getSpaces: (parameters?: GetSpaces, options?: RequestOptions): PaginatedResponse<Spaces> =>
         space.getSpaces(client, parameters, options),
       createSpace: (parameters: CreateSpace, options?: RequestOptions): Promise<SpaceSummary> =>
         space.createSpace(client, parameters, options),
@@ -920,32 +1160,37 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getSpacePermissionsAssignments: (
         parameters: GetSpacePermissionsAssignments,
         options?: RequestOptions,
-      ): Promise<SpacePermissionsAssignments> =>
+      ): PaginatedResponse<SpacePermissionsAssignments> =>
         spacePermissions.getSpacePermissionsAssignments(client, parameters, options),
       getAvailableSpacePermissions: (
         parameters?: GetAvailableSpacePermissions,
         options?: RequestOptions,
-      ): Promise<AvailableSpacePermissions> =>
+      ): PaginatedResponse<AvailableSpacePermissions> =>
         spacePermissions.getAvailableSpacePermissions(client, parameters, options),
     },
     spacePermissionTransition: {
+      /** @experimental */
       listSpacePermissionCombinations: (
         parameters?: ListSpacePermissionCombinations,
         options?: RequestOptions,
-      ): Promise<ListSpacePermissionCombinationsResponse> =>
+      ): PaginatedResponse<ListSpacePermissionCombinationsResponse> =>
         spacePermissionTransition.listSpacePermissionCombinations(client, parameters, options),
+      /** @experimental */
       generateSpacePermissionCombinations: (options?: RequestOptions): Promise<BulkTransitionTask> =>
         spacePermissionTransition.generateSpacePermissionCombinations(client, options),
+      /** @experimental */
       bulkAssignSpacePermissionRoles: (
         parameters: BulkAssignSpacePermissionRoles,
         options?: RequestOptions,
       ): Promise<BulkTransitionTask> =>
         spacePermissionTransition.bulkAssignSpacePermissionRoles(client, parameters, options),
+      /** @experimental */
       bulkRemoveSpacePermissionAccess: (
         parameters: BulkRemoveSpacePermissionAccess,
         options?: RequestOptions,
       ): Promise<BulkTransitionTask> =>
         spacePermissionTransition.bulkRemoveSpacePermissionAccess(client, parameters, options),
+      /** @experimental */
       getSpacePermissionTransitionTaskStatus: (
         parameters: GetSpacePermissionTransitionTaskStatus,
         options?: RequestOptions,
@@ -956,7 +1201,7 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getAvailableSpaceRoles: (
         parameters?: GetAvailableSpaceRoles,
         options?: RequestOptions,
-      ): Promise<AvailableSpaceRoles> => spaceRoles.getAvailableSpaceRoles(client, parameters, options),
+      ): PaginatedResponse<AvailableSpaceRoles> => spaceRoles.getAvailableSpaceRoles(client, parameters, options),
       createSpaceRole: (parameters: CreateSpaceRole, options?: RequestOptions): Promise<SpaceRole> =>
         spaceRoles.createSpaceRole(client, parameters, options),
       getSpaceRolesById: (parameters: GetSpaceRolesById, options?: RequestOptions): Promise<SpaceRole> =>
@@ -970,14 +1215,14 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       getSpaceRoleAssignments: (
         parameters: GetSpaceRoleAssignments,
         options?: RequestOptions,
-      ): Promise<SpaceRoleAssignmentsGet> => spaceRoles.getSpaceRoleAssignments(client, parameters, options),
+      ): PaginatedResponse<SpaceRoleAssignmentsGet> => spaceRoles.getSpaceRoleAssignments(client, parameters, options),
       setSpaceRoleAssignments: (
         parameters: SetSpaceRoleAssignments,
         options?: RequestOptions,
       ): Promise<SpaceRoleAssignmentsSet> => spaceRoles.setSpaceRoleAssignments(client, parameters, options),
     },
     task: {
-      getTasks: (parameters?: GetTasks, options?: RequestOptions): Promise<Tasks> =>
+      getTasks: (parameters?: GetTasks, options?: RequestOptions): PaginatedResponse<Tasks> =>
         task.getTasks(client, parameters, options),
       getTaskById: (parameters: GetTaskById, options?: RequestOptions): Promise<Task> =>
         task.getTaskById(client, parameters, options),
@@ -987,16 +1232,22 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
     user: {
       createBulkUserLookup: (parameters: CreateBulkUserLookup, options?: RequestOptions): Promise<BulkUserLookup> =>
         user.createBulkUserLookup(client, parameters, options),
+      /** @experimental */
       checkAccessByEmail: (parameters: CheckAccessByEmail, options?: RequestOptions): Promise<AccessByEmail> =>
         user.checkAccessByEmail(client, parameters, options),
+      /** @experimental */
       inviteByEmail: (parameters: InviteByEmail, options?: RequestOptions): Promise<void> =>
         user.inviteByEmail(client, parameters, options),
     },
     dataPolicies: {
+      /** @experimental */
       getDataPolicyMetadata: (options?: RequestOptions): Promise<DataPolicyMetadata> =>
         dataPolicies.getDataPolicyMetadata(client, options),
-      getDataPolicySpaces: (parameters?: GetDataPolicySpaces, options?: RequestOptions): Promise<DataPolicySpaces> =>
-        dataPolicies.getDataPolicySpaces(client, parameters, options),
+      /** @experimental */
+      getDataPolicySpaces: (
+        parameters?: GetDataPolicySpaces,
+        options?: RequestOptions,
+      ): PaginatedResponse<DataPolicySpaces> => dataPolicies.getDataPolicySpaces(client, parameters, options),
     },
     classificationLevel: {
       getClassificationLevels: (options?: RequestOptions): Promise<ClassificationLevel[]> =>
@@ -1063,20 +1314,26 @@ export function createV2Client(clientConfig: ClientConfig | Client) {
       ): Promise<void> => classificationLevel.postDatabaseClassificationLevel(client, parameters, options),
     },
     appProperties: {
+      /** @experimental */
       getForgeAppProperties: (
         parameters?: GetForgeAppProperties,
         options?: RequestOptions,
-      ): Promise<ForgeAppProperties> => appProperties.getForgeAppProperties(client, parameters, options),
+      ): PaginatedResponse<ForgeAppProperties> => appProperties.getForgeAppProperties(client, parameters, options),
+      /** @experimental */
       getForgeAppProperty: (parameters: GetForgeAppProperty, options?: RequestOptions): Promise<ForgeAppProperty> =>
         appProperties.getForgeAppProperty(client, parameters, options),
+      /** @experimental */
       putForgeAppProperty: (parameters: PutForgeAppProperty, options?: RequestOptions): Promise<void> =>
         appProperties.putForgeAppProperty(client, parameters, options),
+      /** @experimental */
       deleteForgeAppProperty: (parameters: DeleteForgeAppProperty, options?: RequestOptions): Promise<void> =>
         appProperties.deleteForgeAppProperty(client, parameters, options),
     },
     spaceProperties: {
-      getSpaceProperties: (parameters: GetSpaceProperties, options?: RequestOptions): Promise<SpaceProperties> =>
-        spaceProperties.getSpaceProperties(client, parameters, options),
+      getSpaceProperties: (
+        parameters: GetSpaceProperties,
+        options?: RequestOptions,
+      ): PaginatedResponse<SpaceProperties> => spaceProperties.getSpaceProperties(client, parameters, options),
       createSpaceProperty: (parameters: CreateSpaceProperty, options?: RequestOptions): Promise<SpaceProperty> =>
         spaceProperties.createSpaceProperty(client, parameters, options),
       getSpacePropertyById: (parameters: GetSpacePropertyById, options?: RequestOptions): Promise<SpaceProperty> =>

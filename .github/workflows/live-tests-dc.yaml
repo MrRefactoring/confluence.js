@@ -1,0 +1,39 @@
+name: Data Center live tests
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/server/**'
+      - 'src/core/**'
+      - 'src/cql/**'
+      - 'scripts/*Dc.ts'
+      - 'docker/**'
+      - '.github/workflows/live-tests-dc.yaml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['9.2.4', '10.2.23']
+    env:
+      CONFLUENCE_VERSION: ${{ matrix.version }}
+      AUDIT_SCHEMAS: 'true'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: docker compose -f docker/compose.yaml up -d
+      - run: CONFLUENCE_DC_PASSWORD="$(openssl rand -hex 24)" pnpm exec tsx scripts/setupDc.ts
+      - if: always()
+        run: docker compose -f docker/compose.yaml down -v

@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import {
   CustomContentByTypeInBlogPostSchema,
   type CustomContentByTypeInBlogPost,
@@ -27,26 +28,35 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the
  * container of the custom content (blog post), and the corresponding space.
  */
-export async function getCustomContentByTypeInBlogPost(
+export function getCustomContentByTypeInBlogPost(
   client: Client,
   parameters: GetCustomContentByTypeInBlogPost,
   options?: RequestOptions,
-): Promise<CustomContentByTypeInBlogPost> {
-  const config: SendRequestOptions<CustomContentByTypeInBlogPost> = {
-    url: `/wiki/api/v2/blogposts/${parameters.id}/custom-content`,
-    method: 'GET',
-    searchParams: {
-      type: parameters.type,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      'body-format': parameters.bodyFormat,
-    },
-    schema: CustomContentByTypeInBlogPostSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<CustomContentByTypeInBlogPost> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetCustomContentByTypeInBlogPost;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<CustomContentByTypeInBlogPost> = {
+        url: `/wiki/api/v2/blogposts/${parameters.id}/custom-content`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          type: parameters.type,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          'body-format': parameters.bodyFormat,
+        },
+        schema: CustomContentByTypeInBlogPostSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -56,28 +66,37 @@ export async function getCustomContentByTypeInBlogPost(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the
  * container of the custom content, and the corresponding space (if different from the container).
  */
-export async function getCustomContentByType(
+export function getCustomContentByType(
   client: Client,
   parameters: GetCustomContentByType,
   options?: RequestOptions,
-): Promise<CustomContentByType> {
-  const config: SendRequestOptions<CustomContentByType> = {
-    url: '/wiki/api/v2/custom-content',
-    method: 'GET',
-    searchParams: {
-      type: parameters.type,
-      id: parameters.id,
-      'space-id': parameters.spaceId,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      'body-format': parameters.bodyFormat,
-    },
-    schema: CustomContentByTypeSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<CustomContentByType> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetCustomContentByType;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<CustomContentByType> = {
+        url: '/wiki/api/v2/custom-content',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          type: parameters.type,
+          id: parameters.id,
+          'space-id': parameters.spaceId,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          'body-format': parameters.bodyFormat,
+        },
+        schema: CustomContentByTypeSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -200,26 +219,35 @@ export async function deleteCustomContent(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content, the
  * container of the custom content (page), and the corresponding space.
  */
-export async function getCustomContentByTypeInPage(
+export function getCustomContentByTypeInPage(
   client: Client,
   parameters: GetCustomContentByTypeInPage,
   options?: RequestOptions,
-): Promise<CustomContentByTypeInPage> {
-  const config: SendRequestOptions<CustomContentByTypeInPage> = {
-    url: `/wiki/api/v2/pages/${parameters.id}/custom-content`,
-    method: 'GET',
-    searchParams: {
-      type: parameters.type,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      'body-format': parameters.bodyFormat,
-    },
-    schema: CustomContentByTypeInPageSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<CustomContentByTypeInPage> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetCustomContentByTypeInPage;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<CustomContentByTypeInPage> = {
+        url: `/wiki/api/v2/pages/${parameters.id}/custom-content`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          type: parameters.type,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          'body-format': parameters.bodyFormat,
+        },
+        schema: CustomContentByTypeInPageSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -230,23 +258,32 @@ export async function getCustomContentByTypeInPage(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the custom content and the
  * corresponding space.
  */
-export async function getCustomContentByTypeInSpace(
+export function getCustomContentByTypeInSpace(
   client: Client,
   parameters: GetCustomContentByTypeInSpace,
   options?: RequestOptions,
-): Promise<CustomContentByTypeInSpace> {
-  const config: SendRequestOptions<CustomContentByTypeInSpace> = {
-    url: `/wiki/api/v2/spaces/${parameters.id}/custom-content`,
-    method: 'GET',
-    searchParams: {
-      type: parameters.type,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-      'body-format': parameters.bodyFormat,
-    },
-    schema: CustomContentByTypeInSpaceSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<CustomContentByTypeInSpace> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetCustomContentByTypeInSpace;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<CustomContentByTypeInSpace> = {
+        url: `/wiki/api/v2/spaces/${parameters.id}/custom-content`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          type: parameters.type,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+          'body-format': parameters.bodyFormat,
+        },
+        schema: CustomContentByTypeInSpaceSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

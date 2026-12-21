@@ -1,0 +1,27 @@
+name: confluence-js-dc
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: confluence
+      POSTGRES_PASSWORD: confluence
+      POSTGRES_DB: confluence
+      POSTGRES_INITDB_ARGS: --locale=C --encoding=UTF8
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U confluence']
+      interval: 5s
+      retries: 20
+  confluence:
+    image: atlassian/confluence:${CONFLUENCE_VERSION:-10.2.23}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:18090:8090'
+    environment:
+      ATL_DB_TYPE: postgresql
+      ATL_JDBC_URL: jdbc:postgresql://db:5432/confluence
+      ATL_JDBC_USER: confluence
+      ATL_JDBC_PASSWORD: confluence
+      JVM_MINIMUM_MEMORY: 1024m
+      JVM_MAXIMUM_MEMORY: 2048m

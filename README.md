@@ -11,14 +11,17 @@
   <p><b><a href="https://mrrefactoring.github.io/confluence.js/">Documentation</a></b> · <a href="https://mrrefactoring.github.io/confluence.js/guide/getting-started">Getting Started</a> · <a href="https://mrrefactoring.github.io/confluence.js/api/">API Reference</a> · <a href="https://mrrefactoring.github.io/confluence.js/ru/">Русский</a></p>
 </div>
 
+[Русская версия](./README.ru.md)
+
 ## About
 
-`confluence.js` covers both Confluence Cloud REST APIs from one package:
+`confluence.js` includes Confluence Cloud and Data Center in one package.
 
-- **[Cloud REST API v2](https://developer.atlassian.com/cloud/confluence/rest/v2/)** — 30 namespaces, 218 methods
-- **[Cloud REST API v1](https://developer.atlassian.com/cloud/confluence/rest/v1/)** — 28 namespaces, 130 methods
+- **[Cloud REST API v2](https://developer.atlassian.com/cloud/confluence/rest/v2/)** — 31 namespaces, 260 methods
+- **[Cloud REST API v1](https://developer.atlassian.com/cloud/confluence/rest/v1/)** — 29 namespaces, 134 methods including Connect properties
+- **[Data Center](https://developer.atlassian.com/server/confluence/rest/)** — 39 namespaces, 181 methods
 
-Both are first-class. Atlassian has not deprecated v1, and the two cover
+Both Cloud versions are first-class. Atlassian has not deprecated v1, and the two cover
 different ground: v1 still owns what v2 has no equivalent for, and v2 owns
 everything Atlassian has moved forward.
 
@@ -36,6 +39,7 @@ rather than as `undefined` three call frames later.
 - [Authentication](#authentication)
 - [Two ways to use it](#two-ways-to-use-it)
 - [Choosing between v1 and v2](#choosing-between-v1-and-v2)
+- [Data Center, search and pagination](#data-center-search-and-pagination)
 - [Error handling](#error-handling)
 - [Retries](#retries)
 - [Migrating from 2.x](#migrating-from-2x)
@@ -172,9 +176,12 @@ await getGroups(client, {});  // → /wiki/rest/api/group
 
 | Import | What it gives you |
 |---|---|
-| `confluence.js` | `createV1Client`, `createV2Client`, `ApiError`, config types |
+| `confluence.js` | `createV1Client`, `createV2Client`, `createServerClient`, `cql`, `ApiError`, config types |
 | `confluence.js/v2` | v2 flat functions, parameter and response types |
 | `confluence.js/v1` | v1 flat functions, parameter and response types |
+| `confluence.js/cql` | CQL builder, schemas and query types |
+| `confluence.js/server` | Data Center factory, functions and types |
+| `confluence.js/tests` | Paginated response mocks |
 | `confluence.js/core` | `createClient`, transport types, OAuth helpers |
 
 `confluence.js/v1` and `confluence.js/v2` are not re-exported from the root: the
@@ -184,10 +191,10 @@ two versions collide on a few names (`createSpace`, `getTasks`).
 
 Reach for **v2** by default — it is where Atlassian is investing. It covers
 pages, blog posts, custom content, whiteboards, databases, folders, comments,
-attachments, labels, tasks, versions, spaces, space permissions and space roles.
+attachments, labels, tasks, versions, spaces, space permissions, content permissions and space roles.
 
 Reach for **v1** only for what v2 has no equivalent for: attachment *upload* (v2
-reads attachments but cannot create them), content restrictions, watches,
+reads attachments but cannot create them), watches,
 permission checks, content states, groups, relations, CQL search, templates,
 themes, settings, user properties, audit records and long-running tasks.
 
@@ -198,6 +205,44 @@ gone from it, and 33 of those have a v2 equivalent
 ([the map](./MIGRATION.md#the-v1-surface-follows-atlassians-current-spec)).
 Expect it to narrow further, and treat a v1 call as something to move to v2 once
 v2 covers it.
+
+## Data Center, search and pagination
+
+Use a personal access token with Data Center. Include the deployment context in the host URL.
+
+```ts
+import { createServerClient, cql } from 'confluence.js';
+
+const dc = createServerClient({
+  host: 'https://wiki.example.com/confluence',
+  auth: { type: 'bearer', token: process.env.CONFLUENCE_TOKEN! },
+});
+
+const query = cql.field('type').eq('page')
+  .and('space', 'in', ['ENG', 'DOCS'])
+  .orderByDesc('lastModified');
+
+const request = dc.contentResource.searchContentByCQL({ cql: query });
+const first = await request;
+for await (const page of request) console.log(page.title);
+```
+
+Cloud v1 also accepts CQL objects and strings. Combine conditions with `and`, `or`, and `not`.
+
+```ts
+await v1.search.searchByCQL({
+  cql: { type: 'page', or: [{ space: 'ENG' }, { label: 'manual' }] },
+});
+```
+
+The first request starts immediately. On paginated methods, each loop reuses that response and fetches later pages independently.
+For mocks, return `paginatedResponse([{ results: [] }])` from `confluence.js/tests` directly.
+For Connect properties use `v1.connectProperties` with an authorized app identity.
+
+- [CQL guide](https://mrrefactoring.github.io/confluence.js/guide/cql) and [reference](https://mrrefactoring.github.io/confluence.js/guide/cql-reference)
+- [Data Center compatibility](https://mrrefactoring.github.io/confluence.js/guide/dc-coverage)
+- [Pagination](https://mrrefactoring.github.io/confluence.js/guide/pagination) and [testing](https://mrrefactoring.github.io/confluence.js/guide/testing)
+- [Experimental API policy](https://mrrefactoring.github.io/confluence.js/guide/experimental) and [agent instructions](./llms.txt)
 
 ## Error handling
 

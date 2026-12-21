@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { ForgeAppPropertiesSchema, type ForgeAppProperties } from '../models/forgeAppProperties';
 import { ForgeAppPropertySchema, type ForgeAppProperty } from '../models/forgeAppProperty';
 import type { GetForgeAppProperties } from '../parameters/getForgeAppProperties';
@@ -10,30 +11,43 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * Gets Forge app properties. This API can only be accessed using
  * **[asApp()](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestconfluence/#method-signature)**
  * requests from Forge.
+ *
+ * @experimental
  */
-export async function getForgeAppProperties(
+export function getForgeAppProperties(
   client: Client,
   parameters?: GetForgeAppProperties,
   options?: RequestOptions,
-): Promise<ForgeAppProperties> {
-  const config: SendRequestOptions<ForgeAppProperties> = {
-    url: '/wiki/api/v2/app/properties',
-    method: 'GET',
-    searchParams: {
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: ForgeAppPropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<ForgeAppProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetForgeAppProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<ForgeAppProperties> = {
+        url: '/wiki/api/v2/app/properties',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: ForgeAppPropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
  * Gets a Forge app property by property key. This API can only be accessed using
  * **[asApp()](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestconfluence/#method-signature)**
  * requests from Forge.
+ *
+ * @experimental
  */
 export async function getForgeAppProperty(
   client: Client,
@@ -54,6 +68,8 @@ export async function getForgeAppProperty(
  * Creates or updates a Forge app property. This API can only be accessed using
  * **[asApp()](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestconfluence/#method-signature)**
  * requests from Forge.
+ *
+ * @experimental
  */
 export async function putForgeAppProperty(
   client: Client,
@@ -74,6 +90,8 @@ export async function putForgeAppProperty(
  * Deletes a Forge app property. This API can only be accessed using
  * **[asApp()](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestconfluence/#method-signature)**
  * requests from Forge.
+ *
+ * @experimental
  */
 export async function deleteForgeAppProperty(
   client: Client,

@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { UserSchema, type User } from '../models/user';
 import { UserAnonymousSchema, type UserAnonymous } from '../models/userAnonymous';
 import { GroupArrayWithLinksSchema, type GroupArrayWithLinks } from '../models/groupArrayWithLinks';
@@ -93,24 +94,32 @@ export async function getCurrentUser(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission).
  */
-export async function getGroupMembershipsForUser(
+export function getGroupMembershipsForUser(
   client: Client,
   parameters: GetGroupMembershipsForUser,
   options?: RequestOptions,
-): Promise<GroupArrayWithLinks> {
-  const config: SendRequestOptions<GroupArrayWithLinks> = {
-    url: '/wiki/rest/api/user/memberof',
-    method: 'GET',
-    searchParams: {
-      accountId: parameters.accountId,
-      start: parameters.start,
-      limit: parameters.limit,
-    },
-    schema: GroupArrayWithLinksSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<GroupArrayWithLinks> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetGroupMembershipsForUser;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<GroupArrayWithLinks> = {
+        url: '/wiki/rest/api/user/memberof',
+        method: 'GET',
+        searchParams: {
+          accountId: parameters.accountId,
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: GroupArrayWithLinksSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

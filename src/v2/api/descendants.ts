@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { WhiteboardDescendantsSchema, type WhiteboardDescendants } from '../models/whiteboardDescendants';
 import { DatabaseDescendantsSchema, type DatabaseDescendants } from '../models/databaseDescendants';
 import { SmartLinkDescendantsSchema, type SmartLinkDescendants } from '../models/smartLinkDescendants';
@@ -38,24 +39,33 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Permission to view the whiteboard and its corresponding space
  */
-export async function getWhiteboardDescendants(
+export function getWhiteboardDescendants(
   client: Client,
   parameters: GetWhiteboardDescendants,
   options?: RequestOptions,
-): Promise<WhiteboardDescendants> {
-  const config: SendRequestOptions<WhiteboardDescendants> = {
-    url: `/wiki/api/v2/whiteboards/${parameters.id}/descendants`,
-    method: 'GET',
-    searchParams: {
-      limit: parameters.limit,
-      depth: parameters.depth,
-      cursor: parameters.cursor,
-    },
-    schema: WhiteboardDescendantsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<WhiteboardDescendants> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetWhiteboardDescendants;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<WhiteboardDescendants> = {
+        url: `/wiki/api/v2/whiteboards/${parameters.id}/descendants`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          limit: parameters.limit,
+          depth: parameters.depth,
+          cursor: parameters.cursor,
+        },
+        schema: WhiteboardDescendantsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -86,24 +96,33 @@ export async function getWhiteboardDescendants(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Permission to view the database and its corresponding space
  */
-export async function getDatabaseDescendants(
+export function getDatabaseDescendants(
   client: Client,
   parameters: GetDatabaseDescendants,
   options?: RequestOptions,
-): Promise<DatabaseDescendants> {
-  const config: SendRequestOptions<DatabaseDescendants> = {
-    url: `/wiki/api/v2/databases/${parameters.id}/descendants`,
-    method: 'GET',
-    searchParams: {
-      limit: parameters.limit,
-      depth: parameters.depth,
-      cursor: parameters.cursor,
-    },
-    schema: DatabaseDescendantsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<DatabaseDescendants> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetDatabaseDescendants;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<DatabaseDescendants> = {
+        url: `/wiki/api/v2/databases/${parameters.id}/descendants`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          limit: parameters.limit,
+          depth: parameters.depth,
+          cursor: parameters.cursor,
+        },
+        schema: DatabaseDescendantsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -134,24 +153,33 @@ export async function getDatabaseDescendants(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Permission to view the smart link and its corresponding space
  */
-export async function getSmartLinkDescendants(
+export function getSmartLinkDescendants(
   client: Client,
   parameters: GetSmartLinkDescendants,
   options?: RequestOptions,
-): Promise<SmartLinkDescendants> {
-  const config: SendRequestOptions<SmartLinkDescendants> = {
-    url: `/wiki/api/v2/embeds/${parameters.id}/descendants`,
-    method: 'GET',
-    searchParams: {
-      limit: parameters.limit,
-      depth: parameters.depth,
-      cursor: parameters.cursor,
-    },
-    schema: SmartLinkDescendantsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SmartLinkDescendants> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetSmartLinkDescendants;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SmartLinkDescendants> = {
+        url: `/wiki/api/v2/embeds/${parameters.id}/descendants`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          limit: parameters.limit,
+          depth: parameters.depth,
+          cursor: parameters.cursor,
+        },
+        schema: SmartLinkDescendantsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -182,24 +210,33 @@ export async function getSmartLinkDescendants(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Permission to view the and its corresponding space
  */
-export async function getFolderDescendants(
+export function getFolderDescendants(
   client: Client,
   parameters: GetFolderDescendants,
   options?: RequestOptions,
-): Promise<FolderDescendants> {
-  const config: SendRequestOptions<FolderDescendants> = {
-    url: `/wiki/api/v2/folders/${parameters.id}/descendants`,
-    method: 'GET',
-    searchParams: {
-      limit: parameters.limit,
-      depth: parameters.depth,
-      cursor: parameters.cursor,
-    },
-    schema: FolderDescendantsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<FolderDescendants> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetFolderDescendants;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<FolderDescendants> = {
+        url: `/wiki/api/v2/folders/${parameters.id}/descendants`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          limit: parameters.limit,
+          depth: parameters.depth,
+          cursor: parameters.cursor,
+        },
+        schema: FolderDescendantsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -230,22 +267,31 @@ export async function getFolderDescendants(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Permission to view the page and its corresponding space
  */
-export async function getPageDescendants(
+export function getPageDescendants(
   client: Client,
   parameters: GetPageDescendants,
   options?: RequestOptions,
-): Promise<PageDescendants> {
-  const config: SendRequestOptions<PageDescendants> = {
-    url: `/wiki/api/v2/pages/${parameters.id}/descendants`,
-    method: 'GET',
-    searchParams: {
-      limit: parameters.limit,
-      depth: parameters.depth,
-      cursor: parameters.cursor,
-    },
-    schema: PageDescendantsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<PageDescendants> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPageDescendants;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<PageDescendants> = {
+        url: `/wiki/api/v2/pages/${parameters.id}/descendants`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          limit: parameters.limit,
+          depth: parameters.depth,
+          cursor: parameters.cursor,
+        },
+        schema: PageDescendantsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

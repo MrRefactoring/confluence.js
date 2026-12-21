@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { RelationArraySchema, type RelationArray } from '../models/relationArray';
 import { RelationSchema, type Relation } from '../models/relation';
 import type { FindTargetFromSource } from '../parameters/findTargetFromSource';
@@ -17,28 +18,36 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view both the target entity and
  * source entity.
  */
-export async function findTargetFromSource(
+export function findTargetFromSource(
   client: Client,
   parameters: FindTargetFromSource,
   options?: RequestOptions,
-): Promise<RelationArray> {
-  const config: SendRequestOptions<RelationArray> = {
-    url: `/wiki/rest/api/relation/${parameters.relationName}/from/${parameters.sourceType}/${parameters.sourceKey}/to/${parameters.targetType}`,
-    method: 'GET',
-    searchParams: {
-      sourceStatus: parameters.sourceStatus,
-      targetStatus: parameters.targetStatus,
-      sourceVersion: parameters.sourceVersion,
-      targetVersion: parameters.targetVersion,
-      expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
-      start: parameters.start,
-      limit: parameters.limit,
-    },
-    schema: RelationArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<RelationArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as FindTargetFromSource;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<RelationArray> = {
+        url: `/wiki/rest/api/relation/${parameters.relationName}/from/${parameters.sourceType}/${parameters.sourceKey}/to/${parameters.targetType}`,
+        method: 'GET',
+        searchParams: {
+          sourceStatus: parameters.sourceStatus,
+          targetStatus: parameters.targetStatus,
+          sourceVersion: parameters.sourceVersion,
+          targetVersion: parameters.targetVersion,
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: RelationArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -148,26 +157,34 @@ export async function deleteRelationship(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view both the target entity and
  * source entity.
  */
-export async function findSourcesForTarget(
+export function findSourcesForTarget(
   client: Client,
   parameters: FindSourcesForTarget,
   options?: RequestOptions,
-): Promise<RelationArray> {
-  const config: SendRequestOptions<RelationArray> = {
-    url: `/wiki/rest/api/relation/${parameters.relationName}/to/${parameters.targetType}/${parameters.targetKey}/from/${parameters.sourceType}`,
-    method: 'GET',
-    searchParams: {
-      sourceStatus: parameters.sourceStatus,
-      targetStatus: parameters.targetStatus,
-      sourceVersion: parameters.sourceVersion,
-      targetVersion: parameters.targetVersion,
-      expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
-      start: parameters.start,
-      limit: parameters.limit,
-    },
-    schema: RelationArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<RelationArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as FindSourcesForTarget;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<RelationArray> = {
+        url: `/wiki/rest/api/relation/${parameters.relationName}/to/${parameters.targetType}/${parameters.targetKey}/from/${parameters.sourceType}`,
+        method: 'GET',
+        searchParams: {
+          sourceStatus: parameters.sourceStatus,
+          targetStatus: parameters.targetStatus,
+          sourceVersion: parameters.sourceVersion,
+          targetVersion: parameters.targetVersion,
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: RelationArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

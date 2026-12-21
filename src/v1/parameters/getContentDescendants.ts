@@ -15,7 +15,12 @@ export const GetContentDescendantsSchema = z.object({
    * - `embed` returns all child embeds of the content.
    * - `folder` returns all child folders of the content.
    */
-  expand: z.array(openEnum(['attachment', 'comment', 'page'])).optional(),
+  expand: z
+    .union([
+      z.array(openEnum(['attachment', 'comment', 'page'])).optional(),
+      openEnum(['attachment', 'comment', 'page']),
+    ])
+    .optional(),
 });
 
 export type GetContentDescendants = z.input<typeof GetContentDescendantsSchema>;

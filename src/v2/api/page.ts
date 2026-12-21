@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { LabelPagesSchema, type LabelPages } from '../models/labelPages';
 import { PagesSchema, type Pages } from '../models/pages';
 import { PageSchema, type Page } from '../models/page';
@@ -19,26 +20,35 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and
  * its corresponding space.
  */
-export async function getLabelPages(
+export function getLabelPages(
   client: Client,
   parameters: GetLabelPages,
   options?: RequestOptions,
-): Promise<LabelPages> {
-  const config: SendRequestOptions<LabelPages> = {
-    url: `/wiki/api/v2/labels/${parameters.id}/pages`,
-    method: 'GET',
-    searchParams: {
-      'space-id': parameters.spaceId,
-      'body-format': parameters.bodyFormat,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: LabelPagesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<LabelPages> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetLabelPages;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<LabelPages> = {
+        url: `/wiki/api/v2/labels/${parameters.id}/pages`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'space-id': parameters.spaceId,
+          'body-format': parameters.bodyFormat,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: LabelPagesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -48,26 +58,35 @@ export async function getLabelPages(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only pages that the user has permission to view will be returned.
  */
-export async function getPages(client: Client, parameters?: GetPages, options?: RequestOptions): Promise<Pages> {
-  const config: SendRequestOptions<Pages> = {
-    url: '/wiki/api/v2/pages',
-    method: 'GET',
-    searchParams: {
-      id: parameters?.id,
-      'space-id': parameters?.spaceId,
-      sort: parameters?.sort,
-      status: parameters?.status,
-      title: parameters?.title,
-      'body-format': parameters?.bodyFormat,
-      subtype: parameters?.subtype,
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: PagesSchema,
-    signal: options?.signal,
-  };
+export function getPages(client: Client, parameters?: GetPages, options?: RequestOptions): PaginatedResponse<Pages> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPages;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<Pages> = {
+        url: '/wiki/api/v2/pages',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          id: parameters.id,
+          'space-id': parameters.spaceId,
+          sort: parameters.sort,
+          status: parameters.status,
+          title: parameters.title,
+          'body-format': parameters.bodyFormat,
+          subtype: parameters.subtype,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: PagesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -215,26 +234,35 @@ export async function updatePageTitle(
  * use' global permission) and 'View' permission for the space. Only pages that the user has permission to view will be
  * returned.
  */
-export async function getPagesInSpace(
+export function getPagesInSpace(
   client: Client,
   parameters: GetPagesInSpace,
   options?: RequestOptions,
-): Promise<PagesInSpace> {
-  const config: SendRequestOptions<PagesInSpace> = {
-    url: `/wiki/api/v2/spaces/${parameters.id}/pages`,
-    method: 'GET',
-    searchParams: {
-      depth: parameters.depth,
-      sort: parameters.sort,
-      status: parameters.status,
-      title: parameters.title,
-      'body-format': parameters.bodyFormat,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: PagesInSpaceSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<PagesInSpace> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetPagesInSpace;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<PagesInSpace> = {
+        url: `/wiki/api/v2/spaces/${parameters.id}/pages`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          depth: parameters.depth,
+          sort: parameters.sort,
+          status: parameters.status,
+          title: parameters.title,
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: PagesInSpaceSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: confluence.js
-  text: Type-safe Confluence Cloud API client
-  tagline: Both REST API versions from one package, validated by Zod, tree-shakable, ESM-only.
+  text: Type-safe Confluence Cloud & Data Center API client
+  tagline: Cloud v1, v2 and Data Center from one package, validated by Zod, tree-shakable, ESM-only.
   image:
     src: /favicon.svg
     alt: confluence.js

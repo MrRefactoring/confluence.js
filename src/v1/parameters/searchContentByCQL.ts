@@ -1,8 +1,9 @@
+import { ContentQuerySchema } from '#/cql';
 import { z } from 'zod';
 
 export const SearchContentByCQLSchema = z.object({
   /** The CQL string that is used to find the requested content. */
-  cql: z.string(),
+  cql: ContentQuerySchema,
   /**
    * The space, content, and content status to execute the search against. Specify this as an object with the following
    * properties:
@@ -73,7 +74,7 @@ export const SearchContentByCQLSchema = z.object({
    * - `extensions.inlineProperties` returns inline comment-specific properties.
    * - `extensions.resolution` returns the resolution status of each comment.
    */
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
   /** Pointer to a set of search results, returned as part of the `next` or `prev` URL from the previous search call. */
   cursor: z.string().optional(),
   /** The maximum number of content objects to return per page. Note, this may be restricted by fixed system limits. */

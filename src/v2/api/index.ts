@@ -16,6 +16,8 @@ export * from './comment';
 
 export * from './content';
 
+export * from './contentPermissions';
+
 export * from './contentProperties';
 
 export * from './customContent';

@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { SpacePropertiesSchema, type SpaceProperties } from '../models/spaceProperties';
 import { SpacePropertySchema, type SpaceProperty } from '../models/spaceProperty';
 import type { GetSpaceProperties } from '../parameters/getSpaceProperties';
@@ -15,24 +16,33 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission) and 'View' permission for the space.
  */
-export async function getSpaceProperties(
+export function getSpaceProperties(
   client: Client,
   parameters: GetSpaceProperties,
   options?: RequestOptions,
-): Promise<SpaceProperties> {
-  const config: SendRequestOptions<SpaceProperties> = {
-    url: `/wiki/api/v2/spaces/${parameters.spaceId}/properties`,
-    method: 'GET',
-    searchParams: {
-      key: parameters.key,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: SpacePropertiesSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<SpaceProperties> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetSpaceProperties;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<SpaceProperties> = {
+        url: `/wiki/api/v2/spaces/${parameters.spaceId}/properties`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          key: parameters.key,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: SpacePropertiesSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

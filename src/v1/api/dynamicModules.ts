@@ -6,6 +6,8 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * Returns all modules registered dynamically by the calling app.
  *
  * **[Permissions](#permissions) required:** Only Connect apps can make this request.
+ *
+ * @experimental
  */
 export async function getModules(client: Client, options?: RequestOptions): Promise<unknown> {
   const config: SendRequestOptions<unknown> = {
@@ -22,6 +24,8 @@ export async function getModules(client: Client, options?: RequestOptions): Prom
  * modules](https://developer.atlassian.com/cloud/confluence/dynamic-modules/).
  *
  * **[Permissions](#permissions) required:** Only Connect apps can make this request.
+ *
+ * @experimental
  */
 export async function registerModules(
   client: Client,
@@ -45,6 +49,8 @@ export async function registerModules(
  * Remove all or a list of modules registered by the calling app.
  *
  * **[Permissions](#permissions) required:** Only Connect apps can make this request.
+ *
+ * @experimental
  */
 export async function removeModules(
   client: Client,

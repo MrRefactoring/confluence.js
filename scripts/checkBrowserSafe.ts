@@ -71,7 +71,7 @@ const probe = join(root, 'node_modules', '.cache', 'browser-safe');
 rmSync(probe, { recursive: true, force: true });
 mkdirSync(join(probe, 'src'), { recursive: true });
 
-const entries = ['.', './core', './v1', './v2'];
+const entries = ['.', './core', './v1', './v2', './server', './tests', './cql'];
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 
 writeFileSync(

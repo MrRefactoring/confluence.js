@@ -1,3 +1,4 @@
+import type { PaginatedResponse } from '#/core/paginatedResponse';
 import { type ClientConfig, type Client, type RequestOptions, createClient, type Buffer } from '#/core';
 import * as audit from './api/audit';
 import * as content from './api/content';
@@ -27,6 +28,7 @@ import * as users from './api/users';
 import * as dynamicModules from './api/dynamicModules';
 import * as analytics from './api/analytics';
 import * as userProperties from './api/userProperties';
+import * as connectProperties from './api/connectProperties';
 import type {
   GetAuditRecords,
   CreateAuditRecord,
@@ -153,6 +155,10 @@ import type {
   CreateUserProperty,
   UpdateUserProperty,
   DeleteUserProperty,
+  GetAppPropertyKeys,
+  GetAppProperty,
+  SetAppProperty,
+  DeleteAppProperty,
 } from './parameters';
 import type {
   AuditRecordArray,
@@ -212,6 +218,8 @@ import type {
   GetViewers as GetViewersModel,
   UserPropertyKeyArray,
   UserProperty,
+  GetAppPropertyKeys as GetAppPropertyKeysModel,
+  GetAppProperty as GetAppPropertyModel,
 } from './models';
 
 export function createV1Client(clientConfig: ClientConfig | Client) {
@@ -219,7 +227,7 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
 
   return {
     audit: {
-      getAuditRecords: (parameters?: GetAuditRecords, options?: RequestOptions): Promise<AuditRecordArray> =>
+      getAuditRecords: (parameters?: GetAuditRecords, options?: RequestOptions): PaginatedResponse<AuditRecordArray> =>
         audit.getAuditRecords(client, parameters, options),
       createAuditRecord: (parameters: CreateAuditRecord, options?: RequestOptions): Promise<AuditRecord> =>
         audit.createAuditRecord(client, parameters, options),
@@ -232,7 +240,7 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
       getAuditRecordsForTimePeriod: (
         parameters?: GetAuditRecordsForTimePeriod,
         options?: RequestOptions,
-      ): Promise<AuditRecordArray> => audit.getAuditRecordsForTimePeriod(client, parameters, options),
+      ): PaginatedResponse<AuditRecordArray> => audit.getAuditRecordsForTimePeriod(client, parameters, options),
     },
     content: {
       archivePages: (parameters: ArchivePages, options?: RequestOptions): Promise<LongTask> =>
@@ -241,25 +249,34 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
         content.publishLegacyDraft(client, parameters, options),
       publishSharedDraft: (parameters: PublishSharedDraft, options?: RequestOptions): Promise<Content> =>
         content.publishSharedDraft(client, parameters, options),
-      searchContentByCQL: (parameters: SearchContentByCQL, options?: RequestOptions): Promise<ContentArray> =>
+      searchContentByCQL: (parameters: SearchContentByCQL, options?: RequestOptions): PaginatedResponse<ContentArray> =>
         content.searchContentByCQL(client, parameters, options),
     },
     experimental: {
+      /** @experimental */
       deletePageTree: (parameters: DeletePageTree, options?: RequestOptions): Promise<LongTask> =>
         experimental.deletePageTree(client, parameters, options),
-      getLabelsForSpace: (parameters: GetLabelsForSpace, options?: RequestOptions): Promise<LabelArray> =>
+      /** @experimental */
+      getLabelsForSpace: (parameters: GetLabelsForSpace, options?: RequestOptions): PaginatedResponse<LabelArray> =>
         experimental.getLabelsForSpace(client, parameters, options),
+      /** @experimental */
       addLabelsToSpace: (parameters: AddLabelsToSpace, options?: RequestOptions): Promise<LabelArray> =>
         experimental.addLabelsToSpace(client, parameters, options),
+      /** @experimental */
       deleteLabelFromSpace: (parameters: DeleteLabelFromSpace, options?: RequestOptions): Promise<void> =>
         experimental.deleteLabelFromSpace(client, parameters, options),
     },
     contentChildrenAndDescendants: {
       movePage: (parameters: MovePage, options?: RequestOptions): Promise<MovePageModel> =>
         contentChildrenAndDescendants.movePage(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       getContentDescendants: (parameters: GetContentDescendants, options?: RequestOptions): Promise<ContentChildren> =>
         contentChildrenAndDescendants.getContentDescendants(client, parameters, options),
-      getDescendantsOfType: (parameters: GetDescendantsOfType, options?: RequestOptions): Promise<ContentArray> =>
+      /** @deprecated Deprecated by Atlassian. */
+      getDescendantsOfType: (
+        parameters: GetDescendantsOfType,
+        options?: RequestOptions,
+      ): PaginatedResponse<ContentArray> =>
         contentChildrenAndDescendants.getDescendantsOfType(client, parameters, options),
       copyPageHierarchy: (parameters: CopyPageHierarchy, options?: RequestOptions): Promise<LongTask> =>
         contentChildrenAndDescendants.copyPageHierarchy(client, parameters, options),
@@ -305,12 +322,16 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
         contentLabels.removeLabelFromContent(client, parameters, options),
     },
     contentWatches: {
-      getWatchesForPage: (parameters: GetWatchesForPage, options?: RequestOptions): Promise<WatchArray> =>
+      getWatchesForPage: (parameters: GetWatchesForPage, options?: RequestOptions): PaginatedResponse<WatchArray> =>
         contentWatches.getWatchesForPage(client, parameters, options),
-      getWatchesForSpace: (parameters: GetWatchesForSpace, options?: RequestOptions): Promise<SpaceWatchArray> =>
-        contentWatches.getWatchesForSpace(client, parameters, options),
-      getWatchersForSpace: (parameters: GetWatchersForSpace, options?: RequestOptions): Promise<SpaceWatchArray> =>
-        contentWatches.getWatchersForSpace(client, parameters, options),
+      getWatchesForSpace: (
+        parameters: GetWatchesForSpace,
+        options?: RequestOptions,
+      ): PaginatedResponse<SpaceWatchArray> => contentWatches.getWatchesForSpace(client, parameters, options),
+      getWatchersForSpace: (
+        parameters: GetWatchersForSpace,
+        options?: RequestOptions,
+      ): PaginatedResponse<SpaceWatchArray> => contentWatches.getWatchersForSpace(client, parameters, options),
       getContentWatchStatus: (parameters: GetContentWatchStatus, options?: RequestOptions): Promise<UserWatch> =>
         contentWatches.getContentWatchStatus(client, parameters, options),
       addContentWatcher: (parameters: AddContentWatcher, options?: RequestOptions): Promise<void> =>
@@ -337,45 +358,59 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
       ): Promise<PermissionCheckResponse> => contentPermissions.checkContentPermission(client, parameters, options),
     },
     contentRestrictions: {
-      getRestrictions: (parameters: GetRestrictions, options?: RequestOptions): Promise<ContentRestrictionArray> =>
-        contentRestrictions.getRestrictions(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
+      getRestrictions: (
+        parameters: GetRestrictions,
+        options?: RequestOptions,
+      ): PaginatedResponse<ContentRestrictionArray> => contentRestrictions.getRestrictions(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       addRestrictions: (parameters: AddRestrictions, options?: RequestOptions): Promise<ContentRestrictionArray> =>
         contentRestrictions.addRestrictions(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       updateRestrictions: (
         parameters: UpdateRestrictions,
         options?: RequestOptions,
       ): Promise<ContentRestrictionArray> => contentRestrictions.updateRestrictions(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       deleteRestrictions: (
         parameters: DeleteRestrictions,
         options?: RequestOptions,
       ): Promise<ContentRestrictionArray> => contentRestrictions.deleteRestrictions(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       getRestrictionsByOperation: (
         parameters: GetRestrictionsByOperation,
         options?: RequestOptions,
       ): Promise<GetRestrictionsByOperationModel> =>
         contentRestrictions.getRestrictionsByOperation(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       getRestrictionsForOperation: (
         parameters: GetRestrictionsForOperation,
         options?: RequestOptions,
       ): Promise<ContentRestriction> => contentRestrictions.getRestrictionsForOperation(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       getIndividualGroupRestrictionStatusByGroupId: (
         parameters: GetIndividualGroupRestrictionStatusByGroupId,
         options?: RequestOptions,
       ): Promise<void> => contentRestrictions.getIndividualGroupRestrictionStatusByGroupId(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       addGroupToContentRestrictionByGroupId: (
         parameters: AddGroupToContentRestrictionByGroupId,
         options?: RequestOptions,
       ): Promise<void> => contentRestrictions.addGroupToContentRestrictionByGroupId(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       removeGroupFromContentRestriction: (
         parameters: RemoveGroupFromContentRestriction,
         options?: RequestOptions,
       ): Promise<void> => contentRestrictions.removeGroupFromContentRestriction(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       getContentRestrictionStatusForUser: (
         parameters: GetContentRestrictionStatusForUser,
         options?: RequestOptions,
       ): Promise<void> => contentRestrictions.getContentRestrictionStatusForUser(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       addUserToContentRestriction: (parameters: AddUserToContentRestriction, options?: RequestOptions): Promise<void> =>
         contentRestrictions.addUserToContentRestriction(client, parameters, options),
+      /** @deprecated Deprecated by Atlassian. */
       removeUserFromContentRestriction: (
         parameters: RemoveUserFromContentRestriction,
         options?: RequestOptions,
@@ -400,8 +435,10 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
         parameters: GetContentStateSettings,
         options?: RequestOptions,
       ): Promise<ContentStateSettings> => contentStates.getContentStateSettings(client, parameters, options),
-      getContentsWithState: (parameters: GetContentsWithState, options?: RequestOptions): Promise<ContentArray> =>
-        contentStates.getContentsWithState(client, parameters, options),
+      getContentsWithState: (
+        parameters: GetContentsWithState,
+        options?: RequestOptions,
+      ): PaginatedResponse<ContentArray> => contentStates.getContentsWithState(client, parameters, options),
     },
     contentVersions: {
       restoreContentVersion: (parameters: RestoreContentVersion, options?: RequestOptions): Promise<Version> =>
@@ -432,7 +469,7 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
         labelInfo.getAllLabelContent(client, parameters, options),
     },
     group: {
-      getGroups: (parameters?: GetGroups, options?: RequestOptions): Promise<GroupArrayWithLinks> =>
+      getGroups: (parameters?: GetGroups, options?: RequestOptions): PaginatedResponse<GroupArrayWithLinks> =>
         group.getGroups(client, parameters, options),
       createGroup: (parameters: CreateGroup, options?: RequestOptions): Promise<Group> =>
         group.createGroup(client, parameters, options),
@@ -440,10 +477,12 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
         group.getGroupByGroupId(client, parameters, options),
       removeGroupById: (parameters: RemoveGroupById, options?: RequestOptions): Promise<void> =>
         group.removeGroupById(client, parameters, options),
-      searchGroups: (parameters: SearchGroups, options?: RequestOptions): Promise<GroupArrayWithLinks> =>
+      searchGroups: (parameters: SearchGroups, options?: RequestOptions): PaginatedResponse<GroupArrayWithLinks> =>
         group.searchGroups(client, parameters, options),
-      getGroupMembersByGroupId: (parameters: GetGroupMembersByGroupId, options?: RequestOptions): Promise<UserArray> =>
-        group.getGroupMembersByGroupId(client, parameters, options),
+      getGroupMembersByGroupId: (
+        parameters: GetGroupMembersByGroupId,
+        options?: RequestOptions,
+      ): PaginatedResponse<UserArray> => group.getGroupMembersByGroupId(client, parameters, options),
       addUserToGroupByGroupId: (parameters: AddUserToGroupByGroupId, options?: RequestOptions): Promise<void> =>
         group.addUserToGroupByGroupId(client, parameters, options),
       removeMemberFromGroupByGroupId: (
@@ -452,28 +491,36 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
       ): Promise<void> => group.removeMemberFromGroupByGroupId(client, parameters, options),
     },
     longRunningTask: {
-      getTasks: (parameters?: GetTasks, options?: RequestOptions): Promise<LongTaskStatusArray> =>
+      getTasks: (parameters?: GetTasks, options?: RequestOptions): PaginatedResponse<LongTaskStatusArray> =>
         longRunningTask.getTasks(client, parameters, options),
       getTask: (parameters: GetTask, options?: RequestOptions): Promise<LongTaskStatusWithLinks> =>
         longRunningTask.getTask(client, parameters, options),
     },
     relation: {
-      findTargetFromSource: (parameters: FindTargetFromSource, options?: RequestOptions): Promise<RelationArray> =>
-        relation.findTargetFromSource(client, parameters, options),
+      findTargetFromSource: (
+        parameters: FindTargetFromSource,
+        options?: RequestOptions,
+      ): PaginatedResponse<RelationArray> => relation.findTargetFromSource(client, parameters, options),
       getRelationship: (parameters: GetRelationship, options?: RequestOptions): Promise<Relation> =>
         relation.getRelationship(client, parameters, options),
       createRelationship: (parameters: CreateRelationship, options?: RequestOptions): Promise<Relation> =>
         relation.createRelationship(client, parameters, options),
       deleteRelationship: (parameters: DeleteRelationship, options?: RequestOptions): Promise<void> =>
         relation.deleteRelationship(client, parameters, options),
-      findSourcesForTarget: (parameters: FindSourcesForTarget, options?: RequestOptions): Promise<RelationArray> =>
-        relation.findSourcesForTarget(client, parameters, options),
+      findSourcesForTarget: (
+        parameters: FindSourcesForTarget,
+        options?: RequestOptions,
+      ): PaginatedResponse<RelationArray> => relation.findSourcesForTarget(client, parameters, options),
     },
     search: {
-      searchByCQL: (parameters: SearchByCQL, options?: RequestOptions): Promise<SearchPageResponseSearchResult> =>
-        search.searchByCQL(client, parameters, options),
-      searchUser: (parameters: SearchUser, options?: RequestOptions): Promise<SearchPageResponseSearchResult> =>
-        search.searchUser(client, parameters, options),
+      searchByCQL: (
+        parameters: SearchByCQL,
+        options?: RequestOptions,
+      ): PaginatedResponse<SearchPageResponseSearchResult> => search.searchByCQL(client, parameters, options),
+      searchUser: (
+        parameters: SearchUser,
+        options?: RequestOptions,
+      ): PaginatedResponse<SearchPageResponseSearchResult> => search.searchUser(client, parameters, options),
     },
     settings: {
       getLookAndFeelSettings: (
@@ -491,7 +538,7 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
       getSystemInfo: (options?: RequestOptions): Promise<SystemInfoEntity> => settings.getSystemInfo(client, options),
     },
     themes: {
-      getThemes: (parameters?: GetThemes, options?: RequestOptions): Promise<ThemeArray> =>
+      getThemes: (parameters?: GetThemes, options?: RequestOptions): PaginatedResponse<ThemeArray> =>
         themes.getThemes(client, parameters, options),
       getGlobalTheme: (options?: RequestOptions): Promise<Theme> => themes.getGlobalTheme(client, options),
       getTheme: (parameters: GetTheme, options?: RequestOptions): Promise<Theme> =>
@@ -535,11 +582,11 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
       getBlueprintTemplates: (
         parameters?: GetBlueprintTemplates,
         options?: RequestOptions,
-      ): Promise<BlueprintTemplateArray> => template.getBlueprintTemplates(client, parameters, options),
+      ): PaginatedResponse<BlueprintTemplateArray> => template.getBlueprintTemplates(client, parameters, options),
       getContentTemplates: (
         parameters?: GetContentTemplates,
         options?: RequestOptions,
-      ): Promise<ContentTemplateArray> => template.getContentTemplates(client, parameters, options),
+      ): PaginatedResponse<ContentTemplateArray> => template.getContentTemplates(client, parameters, options),
       getContentTemplate: (parameters: GetContentTemplate, options?: RequestOptions): Promise<ContentTemplate> =>
         template.getContentTemplate(client, parameters, options),
       removeTemplate: (parameters: RemoveTemplate, options?: RequestOptions): Promise<void> =>
@@ -555,7 +602,7 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
       getGroupMembershipsForUser: (
         parameters: GetGroupMembershipsForUser,
         options?: RequestOptions,
-      ): Promise<GroupArrayWithLinks> => users.getGroupMembershipsForUser(client, parameters, options),
+      ): PaginatedResponse<GroupArrayWithLinks> => users.getGroupMembershipsForUser(client, parameters, options),
       getBulkUserLookup: (parameters: GetBulkUserLookup, options?: RequestOptions): Promise<BulkUserLookupArray> =>
         users.getBulkUserLookup(client, parameters, options),
       getPrivacyUnsafeUserEmail: (
@@ -568,9 +615,12 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
       ): Promise<AccountIdEmailRecordArray> => users.getPrivacyUnsafeUserEmailBulk(client, parameters, options),
     },
     dynamicModules: {
+      /** @experimental */
       getModules: (options?: RequestOptions): Promise<unknown> => dynamicModules.getModules(client, options),
+      /** @experimental */
       registerModules: (parameters: RegisterModules, options?: RequestOptions): Promise<void> =>
         dynamicModules.registerModules(client, parameters, options),
+      /** @experimental */
       removeModules: (parameters: RemoveModules, options?: RequestOptions): Promise<void> =>
         dynamicModules.removeModules(client, parameters, options),
     },
@@ -581,8 +631,10 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
         analytics.getViewers(client, parameters, options),
     },
     userProperties: {
-      getUserProperties: (parameters: GetUserProperties, options?: RequestOptions): Promise<UserPropertyKeyArray> =>
-        userProperties.getUserProperties(client, parameters, options),
+      getUserProperties: (
+        parameters: GetUserProperties,
+        options?: RequestOptions,
+      ): PaginatedResponse<UserPropertyKeyArray> => userProperties.getUserProperties(client, parameters, options),
       getUserProperty: (parameters: GetUserProperty, options?: RequestOptions): Promise<UserProperty> =>
         userProperties.getUserProperty(client, parameters, options),
       createUserProperty: (parameters: CreateUserProperty, options?: RequestOptions): Promise<void> =>
@@ -591,6 +643,18 @@ export function createV1Client(clientConfig: ClientConfig | Client) {
         userProperties.updateUserProperty(client, parameters, options),
       deleteUserProperty: (parameters: DeleteUserProperty, options?: RequestOptions): Promise<void> =>
         userProperties.deleteUserProperty(client, parameters, options),
+    },
+    connectProperties: {
+      getAppPropertyKeys: (
+        parameters: GetAppPropertyKeys,
+        options?: RequestOptions,
+      ): Promise<GetAppPropertyKeysModel> => connectProperties.getAppPropertyKeys(client, parameters, options),
+      getAppProperty: (parameters: GetAppProperty, options?: RequestOptions): Promise<GetAppPropertyModel> =>
+        connectProperties.getAppProperty(client, parameters, options),
+      setAppProperty: (parameters: SetAppProperty, options?: RequestOptions): Promise<void> =>
+        connectProperties.setAppProperty(client, parameters, options),
+      deleteAppProperty: (parameters: DeleteAppProperty, options?: RequestOptions): Promise<void> =>
+        connectProperties.deleteAppProperty(client, parameters, options),
     },
   };
 }

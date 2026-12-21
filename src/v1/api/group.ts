@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { GroupArrayWithLinksSchema, type GroupArrayWithLinks } from '../models/groupArrayWithLinks';
 import { GroupSchema, type Group } from '../models/group';
 import { UserArraySchema, type UserArray } from '../models/userArray';
@@ -17,24 +18,32 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission).
  */
-export async function getGroups(
+export function getGroups(
   client: Client,
   parameters?: GetGroups,
   options?: RequestOptions,
-): Promise<GroupArrayWithLinks> {
-  const config: SendRequestOptions<GroupArrayWithLinks> = {
-    url: '/wiki/rest/api/group',
-    method: 'GET',
-    searchParams: {
-      start: parameters?.start,
-      limit: parameters?.limit,
-      accessType: parameters?.accessType,
-    },
-    schema: GroupArrayWithLinksSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<GroupArrayWithLinks> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetGroups;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<GroupArrayWithLinks> = {
+        url: '/wiki/rest/api/group',
+        method: 'GET',
+        searchParams: {
+          start: parameters.start,
+          limit: parameters.limit,
+          accessType: parameters.accessType,
+        },
+        schema: GroupArrayWithLinksSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -109,25 +118,33 @@ export async function removeGroupById(
 }
 
 /** Get search results of groups by partial query provided. */
-export async function searchGroups(
+export function searchGroups(
   client: Client,
   parameters: SearchGroups,
   options?: RequestOptions,
-): Promise<GroupArrayWithLinks> {
-  const config: SendRequestOptions<GroupArrayWithLinks> = {
-    url: '/wiki/rest/api/group/picker',
-    method: 'GET',
-    searchParams: {
-      query: parameters.query,
-      start: parameters.start,
-      limit: parameters.limit,
-      shouldReturnTotalSize: parameters.shouldReturnTotalSize,
-    },
-    schema: GroupArrayWithLinksSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<GroupArrayWithLinks> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as SearchGroups;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<GroupArrayWithLinks> = {
+        url: '/wiki/rest/api/group/picker',
+        method: 'GET',
+        searchParams: {
+          query: parameters.query,
+          start: parameters.start,
+          limit: parameters.limit,
+          shouldReturnTotalSize: parameters.shouldReturnTotalSize,
+        },
+        schema: GroupArrayWithLinksSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -138,25 +155,33 @@ export async function searchGroups(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission).
  */
-export async function getGroupMembersByGroupId(
+export function getGroupMembersByGroupId(
   client: Client,
   parameters: GetGroupMembersByGroupId,
   options?: RequestOptions,
-): Promise<UserArray> {
-  const config: SendRequestOptions<UserArray> = {
-    url: `/wiki/rest/api/group/${parameters.groupId}/membersByGroupId`,
-    method: 'GET',
-    searchParams: {
-      start: parameters.start,
-      limit: parameters.limit,
-      shouldReturnTotalSize: parameters.shouldReturnTotalSize,
-      expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
-    },
-    schema: UserArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<UserArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetGroupMembersByGroupId;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<UserArray> = {
+        url: `/wiki/rest/api/group/${parameters.groupId}/membersByGroupId`,
+        method: 'GET',
+        searchParams: {
+          start: parameters.start,
+          limit: parameters.limit,
+          shouldReturnTotalSize: parameters.shouldReturnTotalSize,
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+        },
+        schema: UserArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

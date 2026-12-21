@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { BlogPostsSchema, type BlogPosts } from '../models/blogPosts';
 import { BlogPostSchema, type BlogPost } from '../models/blogPost';
 import { LabelBlogPostsSchema, type LabelBlogPosts } from '../models/labelBlogPosts';
@@ -18,29 +19,38 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission). Only blog posts that the user has permission to view will be returned.
  */
-export async function getBlogPosts(
+export function getBlogPosts(
   client: Client,
   parameters?: GetBlogPosts,
   options?: RequestOptions,
-): Promise<BlogPosts> {
-  const config: SendRequestOptions<BlogPosts> = {
-    url: '/wiki/api/v2/blogposts',
-    method: 'GET',
-    searchParams: {
-      id: parameters?.id,
-      'space-id': parameters?.spaceId,
-      sort: parameters?.sort,
-      status: parameters?.status,
-      title: parameters?.title,
-      'body-format': parameters?.bodyFormat,
-      cursor: parameters?.cursor,
-      limit: parameters?.limit,
-    },
-    schema: BlogPostsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<BlogPosts> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetBlogPosts;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<BlogPosts> = {
+        url: '/wiki/api/v2/blogposts',
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          id: parameters.id,
+          'space-id': parameters.spaceId,
+          sort: parameters.sort,
+          status: parameters.status,
+          title: parameters.title,
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: BlogPostsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -173,26 +183,35 @@ export async function deleteBlogPost(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to view the content of the page and
  * its corresponding space.
  */
-export async function getLabelBlogPosts(
+export function getLabelBlogPosts(
   client: Client,
   parameters: GetLabelBlogPosts,
   options?: RequestOptions,
-): Promise<LabelBlogPosts> {
-  const config: SendRequestOptions<LabelBlogPosts> = {
-    url: `/wiki/api/v2/labels/${parameters.id}/blogposts`,
-    method: 'GET',
-    searchParams: {
-      'space-id': parameters.spaceId,
-      'body-format': parameters.bodyFormat,
-      sort: parameters.sort,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: LabelBlogPostsSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<LabelBlogPosts> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetLabelBlogPosts;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<LabelBlogPosts> = {
+        url: `/wiki/api/v2/labels/${parameters.id}/blogposts`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          'space-id': parameters.spaceId,
+          'body-format': parameters.bodyFormat,
+          sort: parameters.sort,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: LabelBlogPostsSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**
@@ -202,25 +221,34 @@ export async function getLabelBlogPosts(
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission) and view the space. Only blog posts that the user has permission to view will be returned.
  */
-export async function getBlogPostsInSpace(
+export function getBlogPostsInSpace(
   client: Client,
   parameters: GetBlogPostsInSpace,
   options?: RequestOptions,
-): Promise<BlogPostsInSpace> {
-  const config: SendRequestOptions<BlogPostsInSpace> = {
-    url: `/wiki/api/v2/spaces/${parameters.id}/blogposts`,
-    method: 'GET',
-    searchParams: {
-      sort: parameters.sort,
-      status: parameters.status,
-      title: parameters.title,
-      'body-format': parameters.bodyFormat,
-      cursor: parameters.cursor,
-      limit: parameters.limit,
-    },
-    schema: BlogPostsInSpaceSchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<BlogPostsInSpace> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetBlogPostsInSpace;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<BlogPostsInSpace> = {
+        url: `/wiki/api/v2/spaces/${parameters.id}/blogposts`,
+        method: 'GET',
+        useLinkHeader: true,
+        searchParams: {
+          sort: parameters.sort,
+          status: parameters.status,
+          title: parameters.title,
+          'body-format': parameters.bodyFormat,
+          cursor: parameters.cursor,
+          limit: parameters.limit,
+        },
+        schema: BlogPostsInSpaceSchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }

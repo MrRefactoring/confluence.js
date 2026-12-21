@@ -65,7 +65,7 @@ export const CopyPageSchema = z.object(CopyPageRequestSchema.shape).extend({
    * - `extensions.inlineProperties` returns inline comment-specific properties.
    * - `extensions.resolution` returns the resolution status of each comment.
    */
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
 });
 
 export type CopyPage = z.input<typeof CopyPageSchema>;

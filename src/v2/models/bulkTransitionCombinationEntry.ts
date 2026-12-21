@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { apiObject, openEnum } from '#/core';
 import { BulkTransitionDecodedPermissionSchema } from './bulkTransitionDecodedPermission';
 
+/** @experimental */
 export const BulkTransitionCombinationEntrySchema = apiObject({
   /**
    * The opaque id identifying this unique combination of space permissions. Pass directly to the bulk role-assignments
@@ -33,4 +34,5 @@ export const BulkTransitionCombinationEntrySchema = apiObject({
   ),
 });
 
+/** @experimental */
 export type BulkTransitionCombinationEntry = z.infer<typeof BulkTransitionCombinationEntrySchema>;

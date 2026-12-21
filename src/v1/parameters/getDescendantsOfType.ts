@@ -73,7 +73,7 @@ export const GetDescendantsOfTypeSchema = z.object({
    * - `extensions.inlineProperties` returns inline comment-specific properties.
    * - `extensions.resolution` returns the resolution status of each comment.
    */
-  expand: z.array(z.string()).optional(),
+  expand: z.union([z.array(z.string()).optional(), z.string()]).optional(),
   /** The starting index of the returned content. */
   start: z.number().optional(),
   /** The maximum number of content to return per page. Note, this may be restricted by fixed system limits. */

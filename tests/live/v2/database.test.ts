@@ -7,26 +7,22 @@ import { createTestSpace, createTestPage, type TestSpace } from '../setup/fixtur
 import { testName } from '../helpers/naming';
 
 /**
- * Live integration suite for the Confluence Cloud v2 `database` API, covering its
- * full lifecycle: `createDatabase`, `getDatabaseById`, `deleteDatabase`.
+ * Live integration suite for the Confluence Cloud v2 `database` API, covering its full lifecycle: `createDatabase`,
+ * `getDatabaseById`, `deleteDatabase`.
  *
- * The assertions verify the *contract* of each function, not merely that a call
- * resolves: a created database is typed exactly as the `Database` Zod model
- * declares (`id`/`spaceId`/`authorId`/`ownerId` are numeric strings, `createdAt`
- * is a real `Date`, `version.number` is a number, `status` is a `ContentStatus`);
- * the same canonical database comes back consistently from `getDatabaseById`; a
- * database created under a page reports that page as its `parentId` with
+ * The assertions verify the _contract_ of each function, not merely that a call resolves: a created database is typed
+ * exactly as the `Database` Zod model declares (`id`/`spaceId`/`authorId`/`ownerId` are numeric strings, `createdAt` is
+ * a real `Date`, `version.number` is a number, `status` is a `ContentStatus`); the same canonical database comes back
+ * consistently from `getDatabaseById`; a database created under a page reports that page as its `parentId` with
  * `parentType: 'page'`; and a deleted database surfaces as a typed 404 `ApiError`.
  *
- * Environment gating: databases are a premium content type a standard Cloud site
- * may not allow creating. Creation is always *attempted* (to exercise param +
- * body serialization), but a rejection is accepted as a typed `ApiError` with an
- * expected status, and the get/delete typing is still exercised against a
- * plausible id. A gated run never hard-fails the suite — see report.
+ * Environment gating: databases are a premium content type a standard Cloud site may not allow creating. Creation is
+ * always _attempted_ (to exercise param + body serialization), but a rejection is accepted as a typed `ApiError` with
+ * an expected status, and the get/delete typing is still exercised against a plausible id. A gated run never hard-fails
+ * the suite — see report.
  *
- * ID gotcha: model ids are numeric *strings* (`database.id: string`), while the
- * path params of `getDatabaseById`/`deleteDatabase` are `z.number()` — every such
- * call converts with `Number(database.id)`.
+ * ID gotcha: model ids are numeric _strings_ (`database.id: string`), while the path params of
+ * `getDatabaseById`/`deleteDatabase` are `z.number()` — every such call converts with `Number(database.id)`.
  */
 
 /** Statuses a database may report — the `ContentStatus` enum. */
@@ -224,3 +220,23 @@ describe('Confluence Cloud v2 — database.deleteDatabase (live)', () => {
     }
   });
 });
+
+it.each(['getDatabaseFields', 'getDatabaseViews', 'getDatabaseEntries'] as const)(
+  'database.%s returns a collection or reports that the backing database is absent',
+  async method => {
+    if (!created?.id) {
+      expect(createError).toBeInstanceOf(ApiError);
+      return;
+    }
+    const id = created.id;
+    try {
+      const response = await client.database[method]({ id });
+      expect(Array.isArray(response.results)).toBe(true);
+      expect(typeof response.meta.hasMore).toBe('boolean');
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.status !== 404) throw error;
+      expect(error.body).toMatchObject({ errors: [expect.objectContaining({ code: 'DATABASE_NOT_FOUND' })] });
+      expect((await client.database.getDatabaseById({ id: Number(id) })).id).toBe(id);
+    }
+  },
+);

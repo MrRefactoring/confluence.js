@@ -86,6 +86,8 @@ export interface Content {
   };
   _links?: GenericLinks;
   ari?: string;
+  subType?: string;
+  subtype?: string;
   base64EncodedAri?: string;
   [key: string]: unknown;
 }
@@ -201,5 +203,7 @@ export const ContentSchema: z.ZodType<Content, ContentInput> = apiObject({
   }).optional(),
   _links: GenericLinksSchema.optional(),
   ari: z.string().optional(),
+  subType: z.string().optional(),
+  subtype: z.string().optional(),
   base64EncodedAri: z.string().optional(),
 });

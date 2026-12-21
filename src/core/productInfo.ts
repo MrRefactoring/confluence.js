@@ -1,9 +1,9 @@
 /**
  * The handful of places where the shared core has to name its own product.
  *
- * This file is generated. Nothing else under `core/` names a product: whatever has to differ is read from here, so a
- * library can take a newer core without a rename. The libraries are not obliged to be on the same core generation, and
- * in practice they are not.
+ * This file is generated. Nothing else under `core/` names a product: whatever has to differ is read from here, so
+ * a library can take a newer core without a rename. The libraries are not obliged to be on the same core generation,
+ * and in practice they are not.
  */
 export interface ProductInfo {
   packageName: string;
@@ -30,8 +30,7 @@ export const PRODUCT: ProductInfo = {
   gatewaySlug: 'confluence',
 
   /** Product-specific advice appended to a scope-mismatch 401, where the scope families differ per product. */
-  scopeHint:
-    'Note that v2 endpoints need granular scopes (read:page:confluence) while v1 endpoints need classic ones (read:confluence-content.all).',
+  scopeHint: 'Note that v2 endpoints need granular scopes (read:page:confluence) while v1 endpoints need classic ones (read:confluence-content.all).',
 };
 
 /**

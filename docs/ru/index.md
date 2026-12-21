@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: confluence.js
-  text: Типобезопасный клиент Confluence Cloud API
-  tagline: Обе версии REST API в одном пакете, валидация через Zod, tree-shaking, только ESM.
+  text: Типобезопасный клиент Confluence Cloud & Data Center API
+  tagline: Cloud v1, v2 и Data Center в одном пакете, валидация через Zod, tree-shaking, только ESM.
   image:
     src: /favicon.svg
     alt: confluence.js
@@ -14,7 +14,7 @@ hero:
       link: /ru/guide/getting-started
     - theme: alt
       text: Справочник API
-      link: /ru/api/
+      link: /api/
     - theme: alt
       text: GitHub
       link: https://github.com/MrRefactoring/confluence.js

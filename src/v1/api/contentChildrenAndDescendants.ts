@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { MovePageSchema, type MovePage } from '../models/movePage';
 import { ContentChildrenSchema, type ContentChildren } from '../models/contentChildren';
 import { ContentArraySchema, type ContentArray } from '../models/contentArray';
@@ -60,6 +61,8 @@ export async function movePage(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: 'View' permission for the space, and
  * permission to view the content if it is a page.
+ *
+ * @deprecated Deprecated by Atlassian.
  */
 export async function getContentDescendants(
   client: Client,
@@ -102,26 +105,36 @@ export async function getContentDescendants(
  *
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: 'View' permission for the space, and
  * permission to view the content if it is a page.
+ *
+ * @deprecated Deprecated by Atlassian.
  */
-export async function getDescendantsOfType(
+export function getDescendantsOfType(
   client: Client,
   parameters: GetDescendantsOfType,
   options?: RequestOptions,
-): Promise<ContentArray> {
-  const config: SendRequestOptions<ContentArray> = {
-    url: `/wiki/rest/api/content/${parameters.id}/descendant/${parameters.type}`,
-    method: 'GET',
-    searchParams: {
-      depth: parameters.depth,
-      expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
-      start: parameters.start,
-      limit: parameters.limit,
-    },
-    schema: ContentArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<ContentArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetDescendantsOfType;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<ContentArray> = {
+        url: `/wiki/rest/api/content/${parameters.id}/descendant/${parameters.type}`,
+        method: 'GET',
+        searchParams: {
+          depth: parameters.depth,
+          expand: Array.isArray(parameters.expand) ? parameters.expand.join(',') : parameters.expand,
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: ContentArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

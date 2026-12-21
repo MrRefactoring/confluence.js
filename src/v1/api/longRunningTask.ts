@@ -1,3 +1,4 @@
+import { requestPages, type PaginatedResponse } from '#/core/paginatedResponse';
 import { LongTaskStatusArraySchema, type LongTaskStatusArray } from '../models/longTaskStatusArray';
 import { LongTaskStatusWithLinksSchema, type LongTaskStatusWithLinks } from '../models/longTaskStatusWithLinks';
 import type { GetTasks } from '../parameters/getTasks';
@@ -11,24 +12,32 @@ import type { Client, RequestOptions, SendRequestOptions } from '#/core';
  * **[Permissions](https://confluence.atlassian.com/x/_AozKw) required**: Permission to access the Confluence site ('Can
  * use' global permission).
  */
-export async function getTasks(
+export function getTasks(
   client: Client,
   parameters?: GetTasks,
   options?: RequestOptions,
-): Promise<LongTaskStatusArray> {
-  const config: SendRequestOptions<LongTaskStatusArray> = {
-    url: '/wiki/rest/api/longtask',
-    method: 'GET',
-    searchParams: {
-      key: parameters?.key,
-      start: parameters?.start,
-      limit: parameters?.limit,
-    },
-    schema: LongTaskStatusArraySchema,
-    signal: options?.signal,
-  };
+): PaginatedResponse<LongTaskStatusArray> {
+  return requestPages(
+    parameters,
+    async input => {
+      const parameters = input as GetTasks;
 
-  return await client.sendRequest(config);
+      const config: SendRequestOptions<LongTaskStatusArray> = {
+        url: '/wiki/rest/api/longtask',
+        method: 'GET',
+        searchParams: {
+          key: parameters.key,
+          start: parameters.start,
+          limit: parameters.limit,
+        },
+        schema: LongTaskStatusArraySchema,
+        signal: options?.signal,
+      };
+
+      return await client.sendRequest(config);
+    },
+    options?.signal,
+  );
 }
 
 /**

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+/** @experimental */
 export const GetForgeAppPropertiesSchema = z.object({
   /**
    * Used for pagination, this opaque cursor represents the last returned property key. It will be included in the
@@ -13,4 +14,5 @@ export const GetForgeAppPropertiesSchema = z.object({
   limit: z.number().optional(),
 });
 
+/** @experimental */
 export type GetForgeAppProperties = z.input<typeof GetForgeAppPropertiesSchema>;
