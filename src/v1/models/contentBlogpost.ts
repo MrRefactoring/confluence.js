@@ -86,6 +86,8 @@ export const ContentBlogpostSchema = apiObject({
     draftVersion: z.string().optional(),
   }).optional(),
   ari: z.string().optional(),
+  subType: z.string().optional(),
+  subtype: z.string().optional(),
   base64EncodedAri: z.string().optional(),
   metadata: ContentMetadataSchema as z.ZodType<ContentMetadata, ContentMetadataInput>,
   _links: GenericLinksSchema,
