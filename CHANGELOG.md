@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.4.0
+
+### Minor Changes
+
+- 8240cc3: Add a Confluence Data Center client for 9.2 and 10.2, Connect app properties, Cloud content permissions, and database operations. Accept typed CQL objects and builders alongside strings. Paginated requests support both `await` and `for await`. Use `paginatedResponse` from `confluence.js/tests` for typed mocks. APIs marked `@experimental` can change in minor releases.
+
+### Patch Changes
+
+- e51b974: Update the Zod runtime dependency to version 4.6.7.
+
 ## 3.3.1
 
 ### Patch Changes
